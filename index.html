@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="Tamil Nadu State Board 6th, 7th, 8th, 9th, 10th, 11th & 12th Standard Mathematics Book-Back One-Mark Quiz Web App with NTA CBT Mode, Game Quiz Mode, A4 Print Paper & Separate Answer Key." />
+  <title>TN Maths One-Mark Master Quiz (6th to 12th Std)</title>
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      chtml: { mtextInheritFont: true },
+      svg: { mtextInheritFont: true },
+      startup: { typeset: false }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card-hover: #eff6ff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand: #1e3a8a;
+      --brand-2: #2563eb;
+      --brand-soft: #dbeafe;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.15);
+      --radius: 16px;
+      --q-font-scale: 1;
+    }
+
+    body.dark {
+      --bg-page: #0b1120;
+      --bg-surface: #131c31;
+      --bg-subtle: #1e293b;
+      --bg-card-hover: #1e3a5f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #263449;
+      --border-strong: #334155;
+      --brand: #3b82f6;
+      --brand-2: #60a5fa;
+      --brand-soft: rgba(59, 130, 246, 0.18);
+      --success-bg: rgba(22, 163, 74, 0.16);
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --purple-bg: rgba(124, 58, 237, 0.18);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      font-family: 'Times New Roman', Times, Georgia, serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
+    }
+    body.lang-ta {
+      font-family: 'Noto Serif Tamil', 'Times New Roman', serif;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 10px 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.25);
+      border-bottom: 3px solid var(--accent);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; color: #0f172a;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11px; color: #fde68a; font-weight: 600; }
+
+    .nav-actions {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.13);
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .nav-btn.accent {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.4);
+    }
+    .nav-btn.icon-only { padding: 7px 10px; }
+
+    .lang-pill {
+      display: inline-flex; background: rgba(0, 0, 0, 0.32);
+      padding: 3px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .lang-pill button {
+      border: none; background: transparent; color: #e2e8f0;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .lang-pill button.active {
+      background: #f59e0b; color: #0f172a; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.5);
+    }
+
+    /* PWA Install Banner */
+    .pwa-banner {
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      color: #fff; padding: 10px 16px; display: none;
+    }
+    .pwa-banner.show { display: block; }
+    .pwa-banner-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 13.5px; font-weight: 500;
+    }
+    .pwa-banner-actions { display: flex; gap: 8px; }
+    .pwa-install-cta {
+      background: #facc15; color: #0f172a; border: none; padding: 6px 14px;
+      border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 13px;
+    }
+    .pwa-dismiss-btn {
+      background: rgba(255,255,255,0.18); color: #fff; border: none; padding: 6px 10px;
+      border-radius: 8px; cursor: pointer; font-size: 13px;
+    }
+
+    /* Main Container */
+    .main-wrap { max-width: 1200px; margin: 22px auto 50px; padding: 0 16px; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%);
+      color: #fff; border-radius: 22px; padding: 28px 28px 26px;
+      box-shadow: var(--shadow-lg); margin-bottom: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .hero-symbols {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0.14;
+    }
+    .hero-symbols span {
+      position: absolute; font-size: 40px; font-weight: 800; color: #fde68a;
+      animation: floatSym 9s ease-in-out infinite;
+    }
+    @keyframes floatSym {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(12deg); }
+    }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .hero-left { flex: 1; min-width: 260px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 32px); font-weight: 800; line-height: 1.25; }
+    .hero p { margin: 0; color: #dbeafe; font-size: 14.5px; max-width: 650px; }
+    .author-chip {
+      background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 12px 16px; border-radius: 14px; display: flex; align-items: center; gap: 12px;
+      min-width: 250px;
+    }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 17px; color: #fff; flex-shrink: 0;
+    }
+    .author-meta small { display: block; font-size: 11px; color: #fde68a; font-weight: 600; }
+    .author-meta strong { display: block; font-size: 14px; color: #fff; }
+    .author-meta span { font-size: 12px; color: #cbd5e1; }
+
+    /* Cards & Sections */
+    .panel {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .panel-title {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 0 0 16px; font-size: 17px; font-weight: 800; color: var(--text-primary);
+      flex-wrap: wrap;
+    }
+    .panel-title .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--brand); color: #fff; font-size: 13px; margin-right: 8px;
+    }
+
+    /* Class Selector Cards */
+    .class-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .class-card {
+      border: 2px solid var(--border); border-radius: 14px; padding: 18px;
+      background: var(--bg-subtle); cursor: pointer; transition: all 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .class-card:hover { border-color: var(--brand-2); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .class-card.selected {
+      border-color: var(--brand-2); background: var(--brand-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+    .class-card .cls-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .class-card .cls-badge {
+      background: var(--brand); color: #fff; font-weight: 800; font-size: 13px;
+      padding: 4px 10px; border-radius: 8px;
+    }
+    .class-card .cls-count { font-size: 12px; font-weight: 700; color: var(--accent-dark); }
+    .class-card h3 { margin: 4px 0; font-size: 18px; font-weight: 800; }
+    .class-card p { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+
+    /* Mode Selector Cards */
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .mode-card {
+      border: 2px solid var(--border); border-radius: 14px; padding: 18px;
+      background: var(--bg-subtle); cursor: pointer; transition: all 0.2s;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .mode-card:hover { border-color: var(--brand-2); transform: translateY(-2px); }
+    .mode-card.selected.game {
+      border-color: #ea580c; background: rgba(249, 115, 22, 0.1);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    }
+    .mode-card.selected.nta {
+      border-color: #2563eb; background: var(--brand-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .mode-icon {
+      width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff;
+    }
+    .mode-icon.game { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .mode-icon.nta { background: linear-gradient(135deg, #1d4ed8, #4f46e5); }
+    .mode-card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+    .mode-card p { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+
+    /* Chapter Checkboxes */
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip-btn {
+      background: var(--bg-subtle); color: var(--text-primary);
+      border: 1px solid var(--border-strong); padding: 6px 12px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.15s; font-family: inherit;
+    }
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--brand); color: #fff; border-color: var(--brand);
+    }
+    .chapter-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+    }
+    .chapter-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--bg-subtle);
+      cursor: pointer; transition: all 0.15s; font-size: 13.5px; font-weight: 600;
+    }
+    .chapter-item:hover { border-color: var(--brand-2); }
+    .chapter-item input { width: 17px; height: 17px; accent-color: var(--brand-2); cursor: pointer; flex-shrink: 0; }
+    .chapter-item .ch-qcount {
+      margin-left: auto; font-size: 11.5px; font-weight: 700;
+      background: var(--brand-soft); color: var(--brand-2);
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Options Row */
+    .setup-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+      margin-top: 16px;
+    }
+    .field-group label {
+      display: block; font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;
+    }
+    .field-group select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border-strong); background: var(--bg-surface);
+      color: var(--text-primary); font-size: 14px; font-weight: 600; font-family: inherit;
+    }
+
+    /* Primary CTA Buttons */
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+    .btn {
+      border: none; border-radius: 12px; padding: 13px 22px; font-size: 15px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s; font-family: inherit;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35); flex: 1; min-width: 220px;
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #6d28d9, #7c3aed); color: #fff;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff;
+    }
+    .btn-outline {
+      background: var(--bg-surface); color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+
+    /* QUIZ VIEW */
+    .quiz-topbar {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .q-pill.cls { background: var(--brand-soft); color: var(--brand-2); }
+    .q-pill.mode { background: var(--purple-bg); color: var(--purple); }
+    .q-pill.coins { background: rgba(245, 158, 11, 0.18); color: var(--accent-dark); }
+    .q-pill.streak { background: rgba(239, 68, 68, 0.14); color: #dc2626; }
+    .q-pill.timer { background: #0f172a; color: #fde68a; font-variant-numeric: tabular-nums; }
+    .q-pill.timer.low { background: #dc2626; color: #fff; animation: pulse 0.9s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    .progress-track {
+      width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #f59e0b); transition: width 0.3s ease;
+    }
+
+    .quiz-layout { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+    .quiz-layout.nta-active { grid-template-columns: minmax(0, 1fr) 310px; }
+
+    .question-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .q-meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .q-chapter-tag {
+      font-size: 12px; font-weight: 700; color: var(--purple);
+      background: var(--purple-bg); padding: 4px 11px; border-radius: 999px;
+    }
+    .q-tools { display: flex; align-items: center; gap: 6px; }
+    .tool-icon-btn {
+      background: var(--bg-subtle); border: 1px solid var(--border-strong);
+      color: var(--text-secondary); padding: 5px 10px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .tool-icon-btn.active { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+
+    .q-prompt {
+      font-size: calc(18px * var(--q-font-scale));
+      font-weight: 700; color: var(--text-primary);
+      margin-bottom: 18px; line-height: 1.65;
+    }
+    .q-prompt svg, .svg-box svg {
+      max-width: 100%; height: auto; display: block; margin: 12px auto;
+      background: #ffffff; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .math-table {
+      border-collapse: collapse; margin: 12px auto; background: #fff; color: #0f172a;
+      font-size: 15px; border-radius: 8px; overflow: hidden;
+    }
+    .math-table th, .math-table td {
+      border: 1.5px solid #2563eb; padding: 8px 14px; text-align: center;
+    }
+    .math-table th { background: #dbeafe; color: #1e3a8a; }
+
+    .options-list { display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 20px; }
+    .opt-btn {
+      width: 100%; text-align: left;
+      background: var(--bg-subtle); border: 2px solid var(--border);
+      border-radius: 13px; padding: 13px 16px;
+      display: flex; align-items: center; gap: 14px;
+      cursor: pointer; transition: all 0.18s; font-family: inherit;
+      color: var(--text-primary); font-size: calc(16px * var(--q-font-scale)); font-weight: 600;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--brand-2); background: var(--bg-card-hover); transform: translateX(3px);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-alpha {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      background: var(--border); color: var(--text-primary);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+    }
+    .opt-content { flex: 1; overflow-x: auto; }
+    .opt-btn.selected {
+      border-color: var(--brand-2); background: var(--brand-soft);
+    }
+    .opt-btn.selected .opt-alpha { background: var(--brand-2); color: #fff; }
+    .opt-btn.correct {
+      border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text-primary);
+    }
+    .opt-btn.correct .opt-alpha { background: var(--success) !important; color: #fff !important; }
+    .opt-btn.wrong {
+      border-color: var(--danger) !important; background: var(--danger-bg) !important; color: var(--text-primary);
+    }
+    .opt-btn.wrong .opt-alpha { background: var(--danger) !important; color: #fff !important; }
+
+    .feedback-banner {
+      display: none; padding: 12px 16px; border-radius: 12px; font-weight: 700;
+      margin-bottom: 14px; font-size: 15px;
+    }
+    .feedback-banner.ok { display: block; background: var(--success-bg); color: var(--success); border: 1.5px solid var(--success); }
+    .feedback-banner.bad { display: block; background: var(--danger-bg); color: var(--danger); border: 1.5px solid var(--danger); }
+
+    .exp-card {
+      display: none; background: var(--bg-subtle); border-left: 5px solid var(--brand-2);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .exp-card.show { display: block; animation: fadeIn 0.25s ease; }
+    .exp-card h4 { margin: 0 0 8px; color: var(--brand-2); font-size: 15px; display: flex; align-items: center; gap: 6px; }
+    .exp-card .exp-body { font-size: calc(14.5px * var(--q-font-scale)); color: var(--text-primary); line-height: 1.75; }
+
+    .quiz-nav-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .nav-footer-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* NTA Palette Sidebar */
+    .nta-sidebar {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; box-shadow: var(--shadow-sm);
+      position: sticky; top: 76px;
+    }
+    .nta-sidebar h3 { margin: 0 0 12px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .nta-legend {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; font-size: 11.5px; font-weight: 600;
+    }
+    .leg-item { display: flex; align-items: center; gap: 6px; }
+    .leg-dot {
+      width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .st-not-visited { background: #94a3b8; color: #fff; }
+    .st-not-answered { background: #ef4444; color: #fff; }
+    .st-answered { background: #16a34a; color: #fff; }
+    .st-marked { background: #7c3aed; color: #fff; }
+    .st-ans-marked { background: #7c3aed; color: #fff; position: relative; }
+    .st-ans-marked::after {
+      content: ""; position: absolute; bottom: 2px; right: 2px;
+      width: 6px; height: 6px; border-radius: 50%; background: #4ade80;
+    }
+
+    .palette-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px;
+      max-height: 320px; overflow-y: auto; padding: 4px 2px; margin-bottom: 14px;
+    }
+    .pal-btn {
+      height: 36px; border-radius: 8px; border: 2px solid transparent;
+      font-weight: 800; font-size: 13px; cursor: pointer; transition: transform 0.12s;
+    }
+    .pal-btn:hover { transform: scale(1.06); }
+    .pal-btn.current { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45); }
+
+    /* RESULT VIEW */
+    .result-hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff;
+      border-radius: 20px; padding: 28px; text-align: center; margin-bottom: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .score-ring {
+      width: 136px; height: 136px; border-radius: 50%; margin: 14px auto;
+      background: conic-gradient(#22c55e var(--pct, 0%), rgba(255,255,255,0.16) 0);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .score-ring-inner {
+      width: 112px; height: 112px; border-radius: 50%; background: #0f172a;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .score-ring-inner strong { font-size: 28px; line-height: 1; color: #4ade80; }
+    .score-ring-inner span { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+
+    .result-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; text-align: center; box-shadow: var(--shadow-sm);
+    }
+    .stat-card .val { font-size: 26px; font-weight: 800; }
+    .stat-card .lbl { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; }
+    .badges-strip { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .ach-badge {
+      background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; color: #fde68a;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    }
+
+    .review-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; margin-bottom: 14px;
+    }
+    .review-card.is-correct { border-left: 5px solid var(--success); }
+    .review-card.is-wrong { border-left: 5px solid var(--danger); }
+    .review-card.is-skip { border-left: 5px solid #94a3b8; }
+
+    /* PRINT STUDIO VIEW */
+    .print-preview-sheet {
+      background: #ffffff; color: #0f172a;
+      border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 28px 32px; box-shadow: var(--shadow-md);
+      max-width: 210mm; margin: 0 auto;
+    }
+    .paper-header {
+      text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 18px;
+    }
+    .paper-header h2 { margin: 0 0 4px; font-size: 20px; }
+    .paper-header p { margin: 2px 0; font-size: 13px; color: #334155; }
+    .paper-meta-bar {
+      display: flex; justify-content: space-between; font-weight: 700; font-size: 13px;
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed #94a3b8;
+    }
+    .paper-questions.two-col {
+      column-count: 2; column-gap: 24px;
+    }
+    .paper-q-item {
+      break-inside: avoid; page-break-inside: avoid;
+      margin-bottom: 14px; font-size: 13.5px; line-height: 1.55;
+    }
+    .paper-q-item svg { max-width: 220px; height: auto; display: block; margin: 6px 0; }
+    .paper-opts {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin-top: 5px; padding-left: 16px;
+    }
+    .key-table {
+      width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px;
+    }
+    .key-table th, .key-table td {
+      border: 1px solid #475569; padding: 6px 10px; text-align: left; vertical-align: top;
+    }
+    .key-table th { background: #e2e8f0; color: #0f172a; font-weight: 800; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 3000; padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: var(--bg-surface); color: var(--text-primary);
+      border: 1px solid var(--border); border-radius: 18px;
+      max-width: 460px; width: 100%; padding: 24px; box-shadow: var(--shadow-lg);
+    }
+    .modal-box h3 { margin: 0 0 10px; font-size: 19px; }
+    .modal-box p { margin: 0 0 18px; color: var(--text-secondary); font-size: 14.5px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+    .toast-wrap {
+      position: fixed; bottom: 20px; right: 20px; z-index: 4000;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 700; box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--accent); animation: fadeIn 0.2s ease;
+    }
+
+    @media (max-width: 900px) {
+      .class-grid { grid-template-columns: 1fr; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .quiz-layout.nta-active { grid-template-columns: 1fr; }
+      .nta-sidebar { position: static; }
+    }
+    @media (max-width: 600px) {
+      .navbar { padding: 8px 10px; }
+      .brand-sub { display: none; }
+      .nav-btn span.hide-xs { display: none; }
+      .question-card { padding: 16px; }
+      .paper-questions.two-col { column-count: 1; }
+      .paper-opts { grid-template-columns: 1fr; }
+    }
+
+    
+    /* STRICT LANGUAGE FONT ENFORCEMENT */
+    html[lang="en"], html[lang="en"] body, html[lang="en"] button, html[lang="en"] input, html[lang="en"] select, html[lang="en"] textarea {
+      font-family: 'Times New Roman', Times, Georgia, serif !important;
+    }
+    html[lang="ta"], html[lang="ta"] body, html[lang="ta"] button, html[lang="ta"] input, html[lang="ta"] select, html[lang="ta"] textarea,
+    body.lang-ta, body.lang-ta button, body.lang-ta input, body.lang-ta select {
+      font-family: 'Noto Serif Tamil', 'Times New Roman', serif !important;
+    }
+    .print-sheet-en { font-family: 'Times New Roman', Times, Georgia, serif !important; }
+    .print-sheet-ta { font-family: 'Noto Serif Tamil', 'Times New Roman', serif !important; }
+    .print-sheet-bi { font-family: 'Times New Roman', 'Noto Serif Tamil', serif !important; }
+
+    /* 5-Class Responsive Grid (8th to 12th) */
+    .class-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+      gap: 16px !important;
+    }
+
+    /* Exact Document Diagram Images & Embedded Tables */
+    .q-img-box {
+      margin: 12px 0;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: inline-block;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .q-diagram-img {
+      display: block;
+      max-width: 100%;
+      max-height: 240px;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .q-table {
+      border-collapse: collapse;
+      margin: 8px 0;
+      max-width: 100%;
+      font-size: 0.92em;
+    }
+    .q-table td, .q-table th {
+      border: 1px solid #94a3b8;
+      padding: 4px 8px;
+      text-align: center;
+    }
+
+    /* Prevent horizontal overflow in options & equations */
+    .q-prompt, .opt-text, .paper-q-item, .paper-opts > div {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      min-width: 0;
+    }
+    .paper-opts {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 5px 14px;
+      margin-top: 5px;
+      padding-left: 14px;
+      box-sizing: border-box;
+    }
+    .paper-questions.two-col .paper-opts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .paper-q-item img {
+      max-width: 100%;
+      max-height: 180px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 6px 0;
+    }
+
+    /* BULLETPROOF A4 PRINT MEDIA RULES (CHROME DESKTOP & MOBILE SAFE - ZERO MARGIN CLIPPING) */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 14mm 15mm 14mm;
+    }
+    @media print {
+      * {
+        box-sizing: border-box !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible !important;
+        font-size: 11pt !important;
+      }
+      .navbar, .pwa-banner, .no-print, .modal-backdrop, .toast-wrap {
+        display: none !important;
+      }
+      .main-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 2mm !important;
+        overflow: visible !important;
+      }
+      .print-preview-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 1mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      .paper-header {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      .paper-header h2 {
+        font-size: 14pt !important;
+        line-height: 1.3 !important;
+        word-wrap: break-word !important;
+      }
+      .paper-meta-bar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+        font-size: 10pt !important;
+      }
+      .paper-questions {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .paper-questions.two-col {
+        column-count: 2 !important;
+        column-gap: 7mm !important;
+        column-fill: auto !important;
+      }
+      .paper-questions.two-col .paper-opts {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .paper-q-item {
+        width: 100% !important;
+        max-width: 100% !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 10px !important;
+        padding-right: 1mm !important;
+        font-size: 10.5pt !important;
+        line-height: 1.48 !important;
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+      }
+      .paper-opts {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 3px 10px !important;
+        padding-left: 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .paper-opts > div {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+      }
+      .paper-q-item img, .q-diagram-img {
+        max-width: 92% !important;
+        max-height: 52mm !important;
+        width: auto !important;
+        height: auto !important;
+        display: block !important;
+        margin: 5px auto !important;
+        page-break-inside: avoid !important;
+      }
+      .q-img-box {
+        border: none !important;
+        padding: 2px !important;
+        margin: 4px 0 !important;
+        max-width: 100% !important;
+      }
+      mjx-container {
+        max-width: 100% !important;
+        overflow-x: visible !important;
+        white-space: normal !important;
+        font-size: 95% !important;
+      }
+      .key-table {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        font-size: 9.5pt !important;
+      }
+      .key-table th, .key-table td {
+        padding: 4px 6px !important;
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+      }
+      .q-table {
+        max-width: 100% !important;
+        font-size: 9.5pt !important;
+      }
+      body.print-paper-only #print-key-section { display: none !important; }
+      body.print-key-only #print-paper-section { display: none !important; }
+      body.print-both #print-key-section { display: block !important; page-break-before: always !important; break-before: page !important; }
+      body.print-both #print-paper-section { display: block !important; }
+      .review-card { break-inside: avoid !important; page-break-inside: avoid !important; border: 1px solid #cbd5e1 !important; }
+      .result-hero { background: #f8fafc !important; color: #0f172a !important; border: 2px solid #0f172a !important; box-shadow: none !important; }
+      .score-ring-inner { background: #fff !important; }
+      .score-ring-inner strong { color: #0f172a !important; }
+    }
+
+  
+    /* =========================================================================
+       MODERN STUDENT-FRIENDLY REDESIGN (2026) — CLEAN, VIBRANT, ZERO-FRICTION
+       ========================================================================= */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2ff;
+      --border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(30, 58, 138, 0.09);
+      --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.14);
+    }
+    body.dark {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --border: #1f2937;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+    }
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08), transparent 36%),
+        radial-gradient(circle at 92% 10%, rgba(16, 185, 129, 0.07), transparent 34%),
+        var(--bg-page) !important;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic Top Navbar */
+    .navbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
+      border-bottom: 3px solid #f59e0b !important;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.22) !important;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .brand-logo {
+      background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45) !important;
+      border-radius: 12px !important;
+    }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.11) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      border-radius: 11px !important;
+      backdrop-filter: blur(8px);
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease !important;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Vibrant Modern Hero Banner */
+    .hero-banner, .hero-card {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 55%, #0284c7 100%) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 18px 42px rgba(29, 78, 216, 0.22) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Modern Section Cards */
+    .section-card, .card, .setup-card {
+      background: var(--bg-surface) !important;
+      border-radius: 20px !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow-sm) !important;
+    }
+
+    /* Vibrant 5-Standard Class Cards with Distinct Color Accents */
+    .class-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)) !important;
+      gap: 14px !important;
+    }
+    .class-card {
+      border-radius: 16px !important;
+      border: 2px solid var(--border) !important;
+      background: var(--bg-surface) !important;
+      padding: 16px !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .class-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      opacity: 0.75;
+    }
+    .class-card:nth-child(1)::before { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .class-card:nth-child(2)::before { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+    .class-card:nth-child(3)::before { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .class-card:nth-child(4)::before { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+    .class-card:nth-child(5)::before { background: linear-gradient(90deg, #ea580c, #f59e0b); }
+    .class-card:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: var(--shadow-md) !important;
+      border-color: #60a5fa !important;
+    }
+    .class-card.active, .class-card.selected {
+      border-color: #2563eb !important;
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, var(--bg-surface) 100%) !important;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.16) !important;
+      transform: translateY(-2px);
+    }
+
+    /* Mode Cards & Primary CTA */
+    .mode-card {
+      border-radius: 16px !important;
+      border: 2px solid var(--border) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+    }
+    .mode-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .mode-card.active, .mode-card.selected {
+      border-color: #f97316 !important;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.08), rgba(245, 158, 11, 0.04)) !important;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.14) !important;
+    }
+    .btn-primary, .start-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
+      border-radius: 13px !important;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.30) !important;
+      transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+    }
+    .btn-primary:hover, .start-btn:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.38) !important;
+    }
+
+    /* Quiz Question & Option Cards */
+    .question-card {
+      border-radius: 20px !important;
+      box-shadow: var(--shadow-md) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .opt-btn, .option-btn {
+      border-radius: 14px !important;
+      border: 2px solid var(--border) !important;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease !important;
+    }
+    .opt-btn:hover:not(:disabled), .option-btn:hover:not(:disabled) {
+      border-color: #3b82f6 !important;
+      transform: translateX(3px);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.10);
+    }
+
+    /* Crisp Uncropped Vector SVG Diagram Container */
+    .q-svg-box {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 100%;
+      box-sizing: border-box;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      overflow: visible;
+    }
+    .q-svg-box svg.q-svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    @media print {
+      .q-svg-box {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 4px 0 !important;
+        margin: 6px 0 !important;
+        background: transparent !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .q-svg-box svg.q-svg {
+        max-width: 94% !important;
+        max-height: 54mm !important;
+        width: auto !important;
+        height: auto !important;
+      }
+    }
+
+  
+    /* =========================================================================
+       V3 MASTER REDESIGN: MODERN UI FONT + STRICT QUESTION-ONLY SERIF FONTS
+       + COMPACT MARGIN-SAFE A4 PRINT WITH RUNNING FOOTER & SCHOOL HEADER
+       ========================================================================= */
+
+    /* 1. MODERN ELEGANT UI FONT (Plus Jakarta Sans / Outfit / Noto Sans Tamil) */
+    html[lang="en"], html[lang="en"] body,
+    html[lang="en"] button, html[lang="en"] input, html[lang="en"] select, html[lang="en"] textarea {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    }
+    html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] .brand-title, html[lang="en"] .hero h1 {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
+      letter-spacing: -0.02em;
+    }
+    html[lang="ta"], html[lang="ta"] body,
+    html[lang="ta"] button, html[lang="ta"] input, html[lang="ta"] select, html[lang="ta"] textarea,
+    body.lang-ta, body.lang-ta button, body.lang-ta input, body.lang-ta select {
+      font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif !important;
+    }
+
+    /* 2. STRICT QUESTION-ONLY FONTS:
+       English Questions/Options/Print -> Times New Roman
+       Tamil Questions/Options/Print   -> Google Noto Serif Tamil */
+    html[lang="en"] .q-prompt,
+    html[lang="en"] .opt-btn, html[lang="en"] .opt-text, html[lang="en"] .option-btn,
+    html[lang="en"] .exp-box, html[lang="en"] .review-card,
+    .print-sheet-en, .print-sheet-en .paper-q-item, .print-sheet-en .paper-opts,
+    .print-sheet-en .paper-header, .print-sheet-en .key-table, .print-sheet-en .paper-footer-preview {
+      font-family: 'Times New Roman', Times, Georgia, serif !important;
+    }
+    html[lang="ta"] .q-prompt,
+    html[lang="ta"] .opt-btn, html[lang="ta"] .opt-text, html[lang="ta"] .option-btn,
+    html[lang="ta"] .exp-box, html[lang="ta"] .review-card,
+    .print-sheet-ta, .print-sheet-ta .paper-q-item, .print-sheet-ta .paper-opts,
+    .print-sheet-ta .paper-header, .print-sheet-ta .key-table, .print-sheet-ta .paper-footer-preview {
+      font-family: 'Noto Serif Tamil', 'Times New Roman', serif !important;
+    }
+    .print-sheet-bi, .print-sheet-bi .paper-q-item, .print-sheet-bi .paper-opts, .print-sheet-bi .key-table {
+      font-family: 'Times New Roman', 'Noto Serif Tamil', serif !important;
+    }
+
+    /* 3. FRESH, CLEAN, ULTRA-MODERN FRONT PAGE & GLASS NAVBAR */
+    :root {
+      --bg-page: #f6f8fc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --brand-1: #0f766e;
+      --brand-2: #2563eb;
+      --accent: #f97316;
+    }
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(16, 185, 129, 0.12), transparent),
+        radial-gradient(ellipse 70% 50% at 88% 0%, rgba(79, 70, 229, 0.12), transparent),
+        var(--bg-page) !important;
+    }
+    body.dark {
+      background:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(16, 185, 129, 0.10), transparent),
+        radial-gradient(ellipse 70% 50% at 88% 0%, rgba(99, 102, 241, 0.14), transparent),
+        #090d16 !important;
+    }
+
+    /* Sleek Frosted-White Sticky Top Bar (Modern EdTech Look) */
+    .navbar {
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+      padding: 10px 16px !important;
+    }
+    body.dark .navbar {
+      background: rgba(15, 23, 42, 0.88) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .brand-title { color: #0f172a !important; font-weight: 800 !important; font-size: 18px !important; }
+    .brand-sub { color: #64748b !important; font-size: 11.5px !important; font-weight: 600 !important; }
+    body.dark .brand-title { color: #f8fafc !important; }
+    body.dark .brand-sub { color: #94a3b8 !important; }
+    .brand-logo {
+      background: linear-gradient(135deg, #0d9488 0%, #2563eb 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35) !important;
+      border-radius: 13px !important;
+    }
+    .nav-btn {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+      border: 1px solid #e2e8f0 !important;
+      font-weight: 600 !important;
+      border-radius: 11px !important;
+    }
+    .nav-btn:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      transform: translateY(-1px);
+    }
+    body.dark .nav-btn {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #f1f5f9 !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    .nav-btn.accent {
+      background: linear-gradient(135deg, #f97316, #ea580c) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.32) !important;
+    }
+    .lang-pill {
+      background: #f1f5f9 !important;
+      border: 1px solid #e2e8f0 !important;
+      padding: 3px !important;
+      border-radius: 12px !important;
+    }
+    body.dark .lang-pill {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    .lang-pill button {
+      color: #475569 !important;
+      border-radius: 9px !important;
+      font-weight: 700 !important;
+    }
+    body.dark .lang-pill button { color: #cbd5e1 !important; }
+    .lang-pill button.active {
+      background: linear-gradient(135deg, #0d9488, #2563eb) !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.30) !important;
+    }
+
+    /* Fresh Modern Emerald-Indigo Split Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 48%, #1e3a8a 100%) !important;
+      border-radius: 26px !important;
+      padding: 32px 34px !important;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      margin-bottom: 24px !important;
+    }
+    .hero-badge {
+      background: rgba(20, 184, 166, 0.18) !important;
+      border: 1px solid rgba(94, 234, 212, 0.38) !important;
+      color: #99f6e4 !important;
+      font-weight: 700 !important;
+      padding: 6px 14px !important;
+      border-radius: 999px !important;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 34px) !important;
+      font-weight: 800 !important;
+      line-height: 1.18 !important;
+      letter-spacing: -0.025em !important;
+    }
+    .author-chip {
+      background: rgba(255, 255, 255, 0.10) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border-radius: 18px !important;
+      backdrop-filter: blur(12px) !important;
+    }
+    .author-avatar {
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9) !important;
+    }
+
+    /* Clean Modern Panels & Step Numbers */
+    .panel {
+      background: var(--bg-surface) !important;
+      border-radius: 22px !important;
+      border: 1px solid rgba(15, 23, 42, 0.07) !important;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04) !important;
+      padding: 22px 24px !important;
+      margin-bottom: 20px !important;
+    }
+    body.dark .panel { border-color: #1e293b !important; }
+    .step-num {
+      background: linear-gradient(135deg, #0d9488, #2563eb) !important;
+      border-radius: 10px !important;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+    }
+
+    /* Text Inputs in Print Studio */
+    .text-ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-sizing: border-box;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .text-ctrl:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* 4. COMPACT SPACE-SAVING OPTIONS & PRINT PREVIEW */
+    .paper-school-title {
+      margin: 0 0 2px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+    .paper-exam-sub {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .paper-q-item {
+      margin-bottom: 8px !important;
+      font-size: 13px !important;
+      line-height: 1.40 !important;
+    }
+    .paper-opts.opts-compact {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: baseline !important;
+      gap: 2px 16px !important;
+      margin-top: 2px !important;
+      padding-left: 16px !important;
+    }
+    .paper-opts.opts-compact > div {
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      white-space: normal !important;
+    }
+    .paper-opts.opts-twocol {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      gap: 2px 14px !important;
+      margin-top: 2px !important;
+      padding-left: 16px !important;
+    }
+    .paper-footer-preview {
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1.5px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* 5. BULLETPROOF MARGIN-SAFE COMPACT A4 PRINT RULES (CHROME DESKTOP & MOBILE) */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 14mm 18mm 14mm;
+    }
+    @media print {
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+      }
+      .main-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 3mm !important;
+      }
+      .print-preview-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 2mm !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .paper-header {
+        margin-bottom: 8px !important;
+        padding-bottom: 6px !important;
+        border-bottom: 1.5px solid #000 !important;
+      }
+      .paper-school-title { font-size: 13pt !important; }
+      .paper-exam-sub { font-size: 10.5pt !important; }
+      .paper-header h2 { font-size: 11.5pt !important; margin: 2px 0 !important; }
+      .paper-meta-bar { font-size: 9.5pt !important; margin-top: 5px !important; padding-top: 4px !important; }
+      .paper-q-item {
+        margin-bottom: 5.5px !important;
+        font-size: 10pt !important;
+        line-height: 1.36 !important;
+        padding-right: 1mm !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .paper-opts.opts-compact {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 1px 14px !important;
+        margin-top: 1.5px !important;
+        padding-left: 12px !important;
+      }
+      .paper-opts.opts-twocol {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 1.5px 10px !important;
+        margin-top: 1.5px !important;
+        padding-left: 12px !important;
+      }
+      .paper-questions.two-col {
+        column-count: 2 !important;
+        column-gap: 8mm !important;
+      }
+      .paper-questions.two-col .paper-opts.opts-twocol {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .paper-footer-preview {
+        display: none !important;
+      }
+      /* Repeating footer table fallback for browsers without @page margin boxes */
+      .print-page-table { width: 100% !important; border-collapse: collapse !important; }
+      .print-page-table tfoot { display: table-footer-group !important; }
+      .print-running-footer {
+        border-top: 1px solid #475569;
+        padding-top: 4px;
+        margin-top: 6px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 8.5pt;
+        font-weight: 700;
+        color: #1e293b;
+      }
+    }
+    @media screen {
+      .print-page-table { width: 100%; border-collapse: collapse; }
+      .print-page-table tfoot { display: none; }
+    }
+
+  
+    /* =========================================================================
+       V4 PRINT POLISH: SINGLE FOOTER ONLY, TRUE 1-ROW COMPACT OPTIONS,
+       SIDE-BY-SIDE COMPACT SVG DIAGRAMS, 2-PAGE / 4-PAGE EVEN FIT
+       ========================================================================= */
+    .paper-q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .paper-q-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .paper-q-diag {
+      flex: 0 0 auto;
+      max-width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .paper-q-diag .q-svg-box {
+      margin: 0 !important;
+      padding: 4px 6px !important;
+      border-radius: 8px !important;
+    }
+    .paper-q-diag svg.q-svg {
+      max-width: 132px !important;
+      max-height: 92px !important;
+      width: auto !important;
+      height: auto !important;
+    }
+    .paper-q-diag-wide .q-svg-box {
+      margin: 4px 0 !important;
+      padding: 4px !important;
+    }
+    .paper-q-diag-wide svg.q-svg {
+      max-width: 100% !important;
+      max-height: 82px !important;
+      width: auto !important;
+      height: auto !important;
+    }
+
+    /* Ultra-Compact Preview & Print Mode (Fits neatly into 2 or 4 even pages) */
+    .density-ultra .paper-header {
+      padding-bottom: 4px !important;
+      margin-bottom: 6px !important;
+    }
+    .density-ultra .paper-school-title { font-size: 13.5px !important; }
+    .density-ultra .paper-exam-sub { font-size: 11px !important; margin-bottom: 1px !important; }
+    .density-ultra .paper-header h2 { font-size: 12px !important; margin: 1px 0 !important; }
+    .density-ultra .paper-header p { font-size: 10.5px !important; margin: 0 !important; }
+    .density-ultra .paper-meta-bar { font-size: 10.5px !important; margin-top: 4px !important; padding-top: 3px !important; }
+    .density-ultra .paper-q-item {
+      margin-bottom: 3.5px !important;
+      font-size: 11.2px !important;
+      line-height: 1.24 !important;
+    }
+    .density-ultra .paper-opts.opts-compact {
+      gap: 1px 10px !important;
+      margin-top: 1px !important;
+      padding-left: 12px !important;
+    }
+
+    @media print {
+      .print-page-table tfoot {
+        display: none !important;
+      }
+      .main-wrap {
+        padding: 0 1mm !important;
+      }
+      .print-preview-sheet {
+        padding: 0 1mm !important;
+      }
+      .paper-header {
+        margin-bottom: 5px !important;
+        padding-bottom: 4px !important;
+      }
+      .paper-school-title { font-size: 12pt !important; margin: 0 !important; }
+      .paper-exam-sub { font-size: 9.5pt !important; margin: 1px 0 !important; }
+      .paper-header h2 { font-size: 10.5pt !important; margin: 1px 0 !important; }
+      .paper-header p { font-size: 8.5pt !important; margin: 0 !important; }
+      .paper-meta-bar { font-size: 8.8pt !important; margin-top: 3px !important; padding-top: 3px !important; }
+      .paper-q-item {
+        margin-bottom: 4px !important;
+        font-size: 9.4pt !important;
+        line-height: 1.28 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .paper-opts.opts-compact {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: baseline !important;
+        gap: 1px 11px !important;
+        margin-top: 1px !important;
+        padding-left: 11px !important;
+      }
+      .paper-opts.opts-compact > div {
+        flex: 0 1 auto !important;
+        white-space: nowrap !important;
+      }
+      /* Allow very long text options to wrap gracefully without margin clip */
+      .paper-opts.opts-compact > div.opt-long {
+        white-space: normal !important;
+      }
+      .paper-q-row {
+        gap: 6px !important;
+      }
+      .paper-q-diag {
+        max-width: 44mm !important;
+      }
+      .paper-q-diag svg.q-svg {
+        max-width: 42mm !important;
+        max-height: 24mm !important;
+      }
+      .paper-q-diag-wide svg.q-svg {
+        max-width: 100% !important;
+        max-height: 21mm !important;
+      }
+      mjx-container {
+        font-size: 92% !important;
+      }
+      /* Ultra-Compact Print Overrides (2 / 4 Page Even Fit) */
+      .density-ultra .paper-q-item {
+        margin-bottom: 2.5px !important;
+        font-size: 8.7pt !important;
+        line-height: 1.22 !important;
+      }
+      .density-ultra .paper-opts.opts-compact {
+        gap: 0.5px 9px !important;
+        padding-left: 10px !important;
+      }
+      .density-ultra .paper-q-diag svg.q-svg {
+        max-width: 36mm !important;
+        max-height: 20mm !important;
+      }
+      .density-ultra mjx-container {
+        font-size: 88% !important;
+      }
+      .density-ultra .paper-questions.two-col {
+        column-gap: 6mm !important;
+      }
+    }
+
+  
+    /* =========================================================================
+       V5 COMPLETE REDESIGN + SMART AUTO-ADJUST 4/2/1-COL OPTIONS + LIVE FONT SIZE
+       ========================================================================= */
+    .range-pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .range-num {
+      width: 78px !important;
+      text-align: center;
+      font-weight: 700 !important;
+      padding: 9px 8px !important;
+    }
+    .range-sep {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .font-size-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+    }
+    .font-size-bar input[type="range"] {
+      flex: 1;
+      accent-color: #4f46e5;
+      cursor: pointer;
+    }
+    .fs-step-btn {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .fs-step-btn:hover {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+
+    /* Fresh Modern Violet-Indigo-Emerald Redesign Polish */
+    .hero {
+      background: linear-gradient(125deg, #0f172a 0%, #312e81 46%, #0f766e 100%) !important;
+      border-radius: 26px !important;
+      box-shadow: 0 22px 52px rgba(49, 46, 129, 0.22) !important;
+    }
+    .brand-logo {
+      background: linear-gradient(135deg, #4f46e5 0%, #0d9488 100%) !important;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.32) !important;
+    }
+    .step-num {
+      background: linear-gradient(135deg, #4f46e5 0%, #0d9488 100%) !important;
+    }
+    .lang-pill button.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #0d9488 100%) !important;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%) !important;
+    }
+
+    /* Smart Evenly-Spaced 4 / 2 / 1 Column Option Grids (Preview & Print) */
+    .print-preview-sheet {
+      --print-fs: 10.5pt;
+    }
+    .print-preview-sheet .paper-q-item {
+      font-size: calc(var(--print-fs, 10.5pt) * 1.24) !important;
+      line-height: 1.42 !important;
+      margin-bottom: 8px !important;
+    }
+    .paper-opts.opts-grid-4 {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      column-gap: 16px !important;
+      row-gap: 3px !important;
+      margin-top: 3px !important;
+      padding-left: 16px !important;
+    }
+    .paper-opts.opts-grid-2 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      column-gap: 24px !important;
+      row-gap: 3px !important;
+      margin-top: 3px !important;
+      padding-left: 16px !important;
+    }
+    .paper-opts.opts-grid-1 {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      row-gap: 2px !important;
+      margin-top: 3px !important;
+      padding-left: 16px !important;
+    }
+    .paper-opts > div {
+      min-width: 0 !important;
+      overflow-wrap: break-word !important;
+      word-wrap: break-word !important;
+    }
+
+    @media print {
+      .print-preview-sheet .paper-header {
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+      }
+      .print-preview-sheet .paper-q-item {
+        font-size: var(--print-fs, 10.5pt) !important;
+        line-height: 1.34 !important;
+        margin-bottom: 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .paper-opts.opts-grid-4 {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        column-gap: 14px !important;
+        row-gap: 2px !important;
+        margin-top: 2px !important;
+        padding-left: 14px !important;
+      }
+      .paper-opts.opts-grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        column-gap: 20px !important;
+        row-gap: 2px !important;
+        margin-top: 2px !important;
+        padding-left: 14px !important;
+      }
+      .paper-opts.opts-grid-1 {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 2px !important;
+        margin-top: 2px !important;
+        padding-left: 14px !important;
+      }
+      .key-table {
+        font-size: calc(var(--print-fs, 10.5pt) * 0.92) !important;
+      }
+    }
+
+  
+    /* =========================================================================
+       V6 COMPLETE 6th–12th REDESIGN — 7-STANDARD VIBRANT GRID & MODERN POLISH
+       ========================================================================= */
+    .class-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)) !important;
+      gap: 13px !important;
+    }
+    .class-card:nth-child(1)::before { background: linear-gradient(90deg, #e11d48, #fb7185) !important; }
+    .class-card:nth-child(2)::before { background: linear-gradient(90deg, #0284c7, #38bdf8) !important; }
+    .class-card:nth-child(3)::before { background: linear-gradient(90deg, #0d9488, #2dd4bf) !important; }
+    .class-card:nth-child(4)::before { background: linear-gradient(90deg, #2563eb, #60a5fa) !important; }
+    .class-card:nth-child(5)::before { background: linear-gradient(90deg, #4f46e5, #818cf8) !important; }
+    .class-card:nth-child(6)::before { background: linear-gradient(90deg, #7c3aed, #c084fc) !important; }
+    .class-card:nth-child(7)::before { background: linear-gradient(90deg, #ea580c, #f59e0b) !important; }
+    .hero {
+      background: linear-gradient(125deg, #0f172a 0%, #1e1b4b 38%, #0f766e 100%) !important;
+    }
+    .class-card h3, .class-card .cls-title {
+      font-size: 16px !important;
+    }
+
+  
+    .class-card-top, .cls-top { gap: 8px !important; flex-wrap: nowrap !important; }
+    .class-badge, .cls-badge { white-space: nowrap !important; flex-shrink: 0 !important; }
+    .class-count, .cls-count { white-space: nowrap !important; }
+
+  </style>
+  <style id="dynamic-print-page-style"></style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar no-print">
+    <div class="nav-inner">
+      <div class="brand" id="brand-home-btn" title="Home">
+        <div class="brand-logo">π</div>
+        <div class="brand-text">
+          <span class="brand-title" id="nav-brand-title">TN Maths Quiz</span>
+          <span class="brand-sub" id="nav-brand-sub">6th–12th Complete 1-Mark + 12th Creative Bank</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn" id="btn-home">🏠 <span class="hide-xs" data-i18n="home">Home</span></button>
+        <button class="nav-btn" id="btn-change-class">🎓 <span id="nav-class-label">10th Std</span></button>
+        <button class="nav-btn" id="btn-open-print">🖨️ <span class="hide-xs" data-i18n="printStudio">A4 Print</span></button>
+
+        <div class="lang-pill" role="group" aria-label="Language Toggle">
+          <button id="lang-en" class="active">English</button>
+          <button id="lang-ta">தமிழ்</button>
+        </div>
+
+        <button class="nav-btn icon-only" id="btn-sound" title="Toggle Sound">🔊</button>
+        <button class="nav-btn icon-only" id="btn-theme" title="Toggle Dark/Light Theme">🌙</button>
+        <button class="nav-btn accent" id="btn-pwa-install">📲 <span class="hide-xs" data-i18n="installApp">Install</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PWA Install Notification Banner -->
+  <div class="pwa-banner no-print" id="pwa-banner">
+    <div class="pwa-banner-inner">
+      <div>📱 <span data-i18n="pwaBannerText">Install TN Maths Quiz App on your phone or PC for instant offline-ready practice!</span></div>
+      <div class="pwa-banner-actions">
+        <button class="pwa-install-cta" id="pwa-banner-install-btn" data-i18n="installNow">Install App</button>
+        <button class="pwa-dismiss-btn" id="pwa-banner-dismiss-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+
+    <!-- ==================== VIEW 1: HOME / DIRECT QUIZ SETUP ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-symbols" aria-hidden="true">
+          <span style="top:10%;left:6%;animation-delay:0s;">∫</span>
+          <span style="top:58%;left:14%;animation-delay:1.5s;">π</span>
+          <span style="top:15%;left:48%;animation-delay:2.5s;">∑</span>
+          <span style="top:65%;left:55%;animation-delay:0.8s;">√x</span>
+          <span style="top:18%;left:82%;animation-delay:1.8s;">∞</span>
+          <span style="top:68%;left:88%;animation-delay:3s;">θ</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge">⚡ <span data-i18n="directBadge">Direct Quiz • No Login Required • 2,014 One-Mark Qs • 6th–12th + 12th Creative</span></div>
+            <h1 data-i18n="heroTitle">TN State Board Mathematics One-Mark Master</h1>
+            <p data-i18n="heroSubtitle">Practice all 6th to 12th Standard book-back one-mark questions in Tamil & English with NTA CBT Exam Mode, Game Quiz Rewards, and A4 Printable Question Papers + Separate Answer Keys.</p>
+          </div>
+          <div class="author-chip">
+            <div class="author-avatar">YS</div>
+            <div class="author-meta">
+              <small data-i18n="preparedBy">Prepared By</small>
+              <strong>Y. Seenivasan, M.Sc., B.Ed.</strong>
+              <span>Maths Teacher • 📞 8489880553</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Class Selection -->
+      <div class="panel">
+        <h2 class="panel-title"><span><span class="step-num">1</span><span data-i18n="stepClass">Select Standard / Class</span></span></h2>
+        <div class="class-grid" id="class-cards"></div>
+      </div>
+
+      <!-- Step 2: Quiz Mode Selection -->
+      <div class="panel">
+        <h2 class="panel-title"><span><span class="step-num">2</span><span data-i18n="stepMode">Choose Quiz Mode</span></span></h2>
+        <div class="mode-grid">
+          <div class="mode-card selected game" id="mode-card-game" data-mode="game">
+            <div class="mode-icon game">🎮</div>
+            <div>
+              <h3 data-i18n="modeGameTitle">Game Quiz Mode + Rewards</h3>
+              <p data-i18n="modeGameDesc">Instant answer feedback, Coins, Streak Multiplier, Achievement Badges, Sound FX, Confetti, and Step-by-Step Explanations.</p>
+            </div>
+          </div>
+          <div class="mode-card nta" id="mode-card-nta" data-mode="nta">
+            <div class="mode-icon nta">🖥️</div>
+            <div>
+              <h3 data-i18n="modeNtaTitle">NTA Exam Mode (CBT Mock)</h3>
+              <p data-i18n="modeNtaDesc">Real NTA computer-based test with Question Palette, Save & Next, Mark for Review, Clear Response, Overall Timer & Full Scorecard.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Chapters & Options -->
+      <div class="panel">
+        <h2 class="panel-title">
+          <span><span class="step-num">3</span><span data-i18n="stepUnits">Select Units / Chapters</span></span>
+          <span id="selected-q-summary" style="font-size:13.5px; color:var(--brand-2);"></span>
+        </h2>
+
+        <div class="preset-row" id="chapter-presets"></div>
+        <div class="chapter-grid" id="chapter-grid"></div>
+
+        <div class="setup-options">
+          <div class="field-group">
+            <label for="opt-order" data-i18n="orderLabel">Question Order</label>
+            <select id="opt-order">
+              <option value="book" data-i18n="orderBook">Book Back Order (Sequential)</option>
+              <option value="shuffle" data-i18n="orderShuffle">Shuffled (Random)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="opt-q-from">🔢 <span data-i18n="qRangeLabel">Question Range (From → To)</span></label>
+            <div class="range-pair">
+              <input type="number" id="opt-q-from" class="text-ctrl range-num" min="1" value="1" aria-label="From Question" />
+              <span class="range-sep">to</span>
+              <input type="number" id="opt-q-to" class="text-ctrl range-num" min="1" value="125" aria-label="To Question" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="opt-limit" data-i18n="limitLabel">Number of Questions</label>
+            <select id="opt-limit">
+              <option value="all" data-i18n="limitAll">All Selected Questions</option>
+              <option value="15">15</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="opt-timer" data-i18n="timerLabel">Timer Setting</label>
+            <select id="opt-timer">
+              <option value="45">45s / Question</option>
+              <option value="30">30s / Question</option>
+              <option value="60" selected>60s / Question</option>
+              <option value="0" data-i18n="timerOff">No Timer (Relaxed)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" id="btn-start-quiz">
+            🚀 <span data-i18n="startQuizBtn">Start Direct Quiz</span>
+          </button>
+          <button class="btn btn-teal" id="btn-home-print">
+            📄 <span data-i18n="openPrintBtn">A4 Question Paper & Answer Key</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE QUIZ (GAME + NTA) ==================== -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar">
+        <div class="quiz-badges">
+          <span class="q-pill cls" id="qz-class-pill">10th Std</span>
+          <span class="q-pill mode" id="qz-mode-pill">Game Mode</span>
+          <span class="q-pill cls" id="qz-counter-pill">1 / 25</span>
+          <span class="q-pill coins" id="qz-coins-pill">🪙 <span id="qz-coins-val">0</span></span>
+          <span class="q-pill streak" id="qz-streak-pill" style="display:none;">🔥 <span id="qz-streak-val">0</span>x</span>
+        </div>
+        <div class="quiz-badges">
+          <span class="q-pill timer" id="qz-timer-pill">⏱️ <span id="qz-timer-val">00:00</span></span>
+          <button class="btn btn-danger btn-sm" id="btn-finish-quiz">🏁 <span data-i18n="submitFinish">Finish / Submit</span></button>
+        </div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="qz-progress-fill"></div></div>
+
+      <div class="quiz-layout" id="quiz-layout">
+        <!-- Main Question Panel -->
+        <div class="question-card" id="question-card">
+          <div class="q-meta-row">
+            <span class="q-chapter-tag" id="qz-chapter-tag">Unit 1</span>
+            <div class="q-tools">
+              <button class="tool-icon-btn" id="btn-font-dec" title="Smaller Font">A-</button>
+              <button class="tool-icon-btn" id="btn-font-inc" title="Larger Font">A+</button>
+              <button class="tool-icon-btn" id="btn-bookmark" title="Bookmark Question">📑</button>
+            </div>
+          </div>
+
+          <div class="q-prompt" id="qz-prompt"></div>
+          <div class="options-list" id="qz-options"></div>
+
+          <div class="feedback-banner" id="qz-feedback"></div>
+
+          <div class="exp-card" id="qz-exp-card">
+            <h4>💡 <span data-i18n="explanationTitle">Detailed Explanation</span></h4>
+            <div class="exp-body" id="qz-exp-body"></div>
+          </div>
+
+          <!-- Footer Navigation Buttons -->
+          <div class="quiz-nav-footer">
+            <div class="nav-footer-group">
+              <button class="btn btn-outline btn-sm" id="btn-prev-q">⬅️ <span data-i18n="prevBtn">Previous</span></button>
+              <button class="btn btn-outline btn-sm" id="btn-clear-resp" style="display:none;">🧹 <span data-i18n="clearResp">Clear</span></button>
+              <button class="btn btn-purple btn-sm" id="btn-mark-review" style="display:none;">🚩 <span data-i18n="markReview">Mark for Review & Next</span></button>
+            </div>
+            <div class="nav-footer-group">
+              <button class="btn btn-blue btn-sm" id="btn-next-q"><span data-i18n="nextBtn">Next</span> ➡️</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NTA Question Palette Sidebar -->
+        <aside class="nta-sidebar" id="nta-sidebar" style="display:none;">
+          <h3>🧭 <span data-i18n="ntaPaletteTitle">NTA Question Palette</span></h3>
+          <div class="nta-legend">
+            <div class="leg-item"><span class="leg-dot st-answered" id="leg-ans">0</span> <span data-i18n="legAnswered">Answered</span></div>
+            <div class="leg-item"><span class="leg-dot st-not-answered" id="leg-notans">0</span> <span data-i18n="legNotAnswered">Not Answered</span></div>
+            <div class="leg-item"><span class="leg-dot st-marked" id="leg-marked">0</span> <span data-i18n="legMarked">Marked</span></div>
+            <div class="leg-item"><span class="leg-dot st-ans-marked" id="leg-ansmarked">0</span> <span data-i18n="legAnsMarked">Ans & Marked</span></div>
+            <div class="leg-item"><span class="leg-dot st-not-visited" id="leg-notvis">0</span> <span data-i18n="legNotVisited">Not Visited</span></div>
+          </div>
+          <div class="palette-grid" id="nta-palette-grid"></div>
+          <button class="btn btn-danger" style="width:100%;" id="btn-nta-submit">
+            📤 <span data-i18n="submitExam">Submit NTA Exam</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FINAL MARKS & RESULT DASHBOARD ==================== -->
+    <section id="view-result" class="view">
+      <div class="result-hero">
+        <h2 style="margin:0 0 6px;" id="res-title">Quiz Completed!</h2>
+        <p style="margin:0;color:#cbd5e1;font-size:14px;" id="res-subtitle"></p>
+        <div class="score-ring" id="res-ring">
+          <div class="score-ring-inner">
+            <strong id="res-pct">0%</strong>
+            <span id="res-score-frac">0 / 0</span>
+          </div>
+        </div>
+        <div id="res-remark" style="font-size:18px;font-weight:800;color:#fde68a;"></div>
+        <div class="badges-strip" id="res-badges"></div>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-card"><div class="val" style="color:var(--success);" id="stat-correct">0</div><div class="lbl" data-i18n="correctLbl">Correct</div></div>
+        <div class="stat-card"><div class="val" style="color:var(--danger);" id="stat-wrong">0</div><div class="lbl" data-i18n="wrongLbl">Incorrect</div></div>
+        <div class="stat-card"><div class="val" style="color:#64748b;" id="stat-skipped">0</div><div class="lbl" data-i18n="skippedLbl">Skipped</div></div>
+        <div class="stat-card"><div class="val" style="color:var(--accent-dark);" id="stat-coins">0</div><div class="lbl" data-i18n="coinsLbl">Coins Earned</div></div>
+        <div class="stat-card"><div class="val" style="color:var(--brand-2);" id="stat-time">0s</div><div class="lbl" data-i18n="timeTakenLbl">Time Taken</div></div>
+      </div>
+
+      <div class="cta-row no-print" style="margin-bottom:20px;">
+        <button class="btn btn-primary" id="btn-reattempt-wrong">
+          🔁 <span id="reattempt-wrong-label">Reattempt Incorrect Questions</span>
+        </button>
+        <button class="btn btn-blue" id="btn-retake-same">▶️ <span data-i18n="retakeQuiz">Retake Full Quiz</span></button>
+        <button class="btn btn-teal" id="btn-print-result">🖨️ <span data-i18n="printReport">Print Result (A4)</span></button>
+        <button class="btn btn-outline" id="btn-res-home">🏠 <span data-i18n="backHome">Home / Change Class</span></button>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">
+          <span>📋 <span data-i18n="reviewHeading">Answer Review & Explanations</span></span>
+          <div class="preset-row no-print" style="margin:0;" id="review-filters">
+            <button class="chip-btn active" data-filter="all" data-i18n="filterAll">All</button>
+            <button class="chip-btn" data-filter="wrong" data-i18n="filterWrong">Incorrect</button>
+            <button class="chip-btn" data-filter="correct" data-i18n="filterCorrect">Correct</button>
+            <button class="chip-btn" data-filter="skipped" data-i18n="filterSkipped">Skipped</button>
+            <button class="chip-btn" data-filter="bookmarked" data-i18n="filterBookmarked">Bookmarked</button>
+          </div>
+        </h3>
+        <div id="review-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: A4 QUESTION PAPER & SEPARATE ANSWER KEY STUDIO ==================== -->
+    <section id="view-print" class="view">
+      <div class="panel no-print">
+        <h2 class="panel-title">
+          <span>🖨️ <span data-i18n="printStudioHeading">A4 Question Paper & Separate Answer Key Print Studio</span></span>
+          <button class="btn btn-outline btn-sm" id="btn-print-back-home">⬅️ <span data-i18n="backHome">Back to Home</span></button>
+        </h2>
+
+        <div class="setup-options" style="margin-top:0;">
+          <div class="field-group">
+            <label for="pr-class" data-i18n="stepClass">Class</label>
+            <select class="select-ctrl" id="pr-class">
+            <option value="6">6th Standard / 6-ஆம் வகுப்பு (Terms I–III)</option>
+            <option value="7">7th Standard / 7-ஆம் வகுப்பு (Terms I–III)</option>
+            <option value="8">8th Standard / 8-ஆம் வகுப்பு</option>
+            <option value="9">9th Standard / 9-ஆம் வகுப்பு</option>
+            <option value="10" selected>10th Standard / 10-ஆம் வகுப்பு</option>
+            <option value="11">11th Standard / 11-ஆம் வகுப்பு</option>
+            <option value="12">12th Standard / 12-ஆம் வகுப்பு (Book-Back + Creative)</option>
+          </select>
+          </div>
+          <div class="field-group">
+            <label for="pr-scope" data-i18n="printScope">Chapters / Scope</label>
+            <select id="pr-scope"></select>
+          </div>
+          <div class="field-group">
+            <label for="pr-lang" data-i18n="printLang">Paper Language</label>
+            <select id="pr-lang">
+              <option value="current">Current Language</option>
+              <option value="en">English Medium</option>
+              <option value="ta">Tamil Medium (தமிழ்)</option>
+              <option value="both">Bilingual (Tamil + English)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="pr-layout" data-i18n="printLayout">A4 Layout</label>
+            <select id="pr-layout">
+              <option value="single">Single Column (Clean A4)</option>
+              <option value="two">Two Column Compact (A4)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="pr-order" data-i18n="orderLabel">Order</label>
+            <select id="pr-order">
+              <option value="book">Book Order</option>
+              <option value="shuffle">Shuffled</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="pr-limit" data-i18n="limitLabel">Questions Count</label>
+            <select id="pr-limit">
+              <option value="all">All Questions</option>
+              <option value="14">14 (Public Exam 1-Marks)</option>
+              <option value="20">20 (12th Public 1-Marks)</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+        </div>
+
+        
+        <div class="setup-options print-header-inputs" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+          <div class="field-group" style="grid-column: span 2;">
+            <label for="pr-school">🏫 School / Institution Heading (Top of A4 Paper)</label>
+            <input type="text" id="pr-school" class="text-ctrl" value="GOVERNMENT HIGHER SECONDARY SCHOOL" placeholder="Enter your School Name..." />
+          </div>
+          <div class="field-group">
+            <label for="pr-exam-title">📝 Exam / Test Title</label>
+            <input type="text" id="pr-exam-title" class="text-ctrl" value="ONE-MARK REVISION TEST – 2026" placeholder="e.g., Slip Test / Unit Test" />
+          </div>
+          <div class="field-group" style="grid-column: span 2;">
+            <label for="pr-teacher">👨‍🏫 Footer Teacher Name (Bottom-Left of Every Printed Page)</label>
+            <input type="text" id="pr-teacher" class="text-ctrl" value="Y. Seenivasan, M.Sc., B.Ed. (Maths Teacher • 8489880553)" placeholder="Enter Teacher Name for Footer..." />
+          </div>
+          <div class="field-group">
+            <label for="pr-from">🔢 Print Question Range (From → To)</label>
+            <div class="range-pair">
+              <input type="number" id="pr-from" class="text-ctrl range-num" min="1" value="1" aria-label="Print From Question" />
+              <span class="range-sep">to</span>
+              <input type="number" id="pr-to" class="text-ctrl range-num" min="1" value="125" aria-label="Print To Question" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="pr-opt-style">📐 Options Layout (Auto-Adjust)</label>
+            <select id="pr-opt-style">
+              <option value="auto" selected>Auto-Adjust (Smart 4 / 2 / 1 Col)</option>
+              <option value="twocol">2-Column Balanced Grid</option>
+              <option value="onecol">1-Column List</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="pr-font-size">🔤 Print Font Size (<span id="pr-font-val">10.5pt</span>)</label>
+            <div class="font-size-bar">
+              <button type="button" class="fs-step-btn" id="pr-fs-dec" title="Decrease Print Font">A-</button>
+              <input type="range" id="pr-font-size" min="8.5" max="14" step="0.5" value="10.5" />
+              <button type="button" class="fs-step-btn" id="pr-fs-inc" title="Increase Print Font">A+</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;cursor:pointer;">
+            <input type="checkbox" id="pr-include-exp" style="width:17px;height:17px;accent-color:var(--brand-2);" />
+            <span data-i18n="includeExpKey">Include Step-by-Step Explanations in Answer Key</span>
+          </label>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn btn-blue" id="btn-do-print-paper">📝 <span data-i18n="printPaperOnly">Print Question Paper (A4)</span></button>
+          <button class="btn btn-teal" id="btn-do-print-key">🔑 <span data-i18n="printKeyOnly">Print Separate Answer Key (A4)</span></button>
+          <button class="btn btn-primary" id="btn-do-print-both">📚 <span data-i18n="printBoth">Print Paper + Separate Answer Key</span></button>
+        </div>
+
+        <div class="preset-row" style="margin-top:16px;margin-bottom:0;">
+          <button class="chip-btn active" id="tab-preview-paper" data-i18n="previewPaperTab">Question Paper Preview</button>
+          <button class="chip-btn" id="tab-preview-key" data-i18n="previewKeyTab">Separate Answer Key Preview</button>
+        </div>
+      </div>
+
+      <!-- Printable A4 Sheets -->
+      <div class="print-preview-sheet" id="print-paper-section"></div>
+      <div class="print-preview-sheet" id="print-key-section" style="display:none; margin-top:20px;"></div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal (No alert/confirm) -->
+  <div class="modal-backdrop no-print" id="app-modal">
+    <div class="modal-box">
+      <h3 id="modal-title">Confirm</h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap no-print" id="toast-wrap"></div>
+
+  <!-- Unified Question Database -->
+  <script src="./data/questions.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const I18N = {
+        en: {
+          home: 'Home', printStudio: 'A4 Print', installApp: 'Install',
+          pwaBannerText: 'Install TN Maths Quiz App on your phone or PC for instant app-like practice!',
+          installNow: 'Install Now',
+          directBadge: 'Direct Quiz • No Login Required • 2,014 One-Mark Qs • 6th–12th + 12th Creative',
+          heroTitle: 'TN State Board Mathematics One-Mark Master',
+          heroSubtitle: 'Practice all 6th to 12th Standard book-back one-mark questions in Tamil & English with NTA CBT Exam Mode, Game Quiz Rewards, and A4 Printable Question Papers + Separate Answer Keys.',
+          preparedBy: 'Prepared By',
+          stepClass: 'Select Standard / Class',
+          stepMode: 'Choose Quiz Mode',
+          modeGameTitle: 'Game Quiz Mode + Rewards',
+          modeGameDesc: 'Instant feedback, Coins, Streak Multiplier, Badges, Sound FX, Confetti, and Step-by-Step Explanations.',
+          modeNtaTitle: 'NTA Exam Mode (CBT Mock)',
+          modeNtaDesc: 'Real NTA computer-based test with Question Palette, Save & Next, Mark for Review, Clear Response, Overall Timer & Full Scorecard.',
+          stepUnits: 'Select Units / Chapters',
+          orderLabel: 'Question Order',
+          orderBook: 'Book Back Order (Sequential)',
+          orderShuffle: 'Shuffled (Random)',
+          limitLabel: 'Number of Questions',
+          limitAll: 'All Selected Questions',
+          timerLabel: 'Timer Setting',
+          timerOff: 'No Timer (Relaxed)',
+          startQuizBtn: 'Start Direct Quiz',
+          openPrintBtn: 'A4 Question Paper & Answer Key',
+          submitFinish: 'Finish / Submit',
+          explanationTitle: 'Detailed Explanation',
+          prevBtn: 'Previous', nextBtn: 'Next', clearResp: 'Clear',
+          markReview: 'Mark for Review & Next',
+          ntaPaletteTitle: 'NTA Question Palette',
+          legAnswered: 'Answered', legNotAnswered: 'Not Answered', legMarked: 'Marked',
+          legAnsMarked: 'Ans & Marked', legNotVisited: 'Not Visited',
+          submitExam: 'Submit NTA Exam',
+          correctLbl: 'Correct', wrongLbl: 'Incorrect', skippedLbl: 'Skipped',
+          coinsLbl: 'Coins Earned', timeTakenLbl: 'Time Taken',
+          retakeQuiz: 'Retake Full Quiz', printReport: 'Print Result (A4)',
+          backHome: 'Home / Change Class',
+          reviewHeading: 'Answer Review & Explanations',
+          filterAll: 'All', filterWrong: 'Incorrect', filterCorrect: 'Correct',
+          filterSkipped: 'Skipped', filterBookmarked: 'Bookmarked',
+          printStudioHeading: 'A4 Question Paper & Separate Answer Key Print Studio',
+          printScope: 'Chapters / Scope', printLang: 'Paper Language', printLayout: 'A4 Layout',
+          includeExpKey: 'Include Step-by-Step Explanations in Answer Key',
+          printPaperOnly: 'Print Question Paper (A4)',
+          printKeyOnly: 'Print Separate Answer Key (A4)',
+          printBoth: 'Print Paper + Separate Answer Key',
+          previewPaperTab: 'Question Paper Preview',
+          previewKeyTab: 'Separate Answer Key Preview',
+          selectAll: 'Select All', clearAll: 'Clear All',
+          correctMsg: 'Correct Answer!', wrongMsg: 'Incorrect! Correct Answer:',
+          timeUpMsg: "Time's Up! Correct Answer:",
+          noUnitsErr: 'Please select at least one unit/chapter to start the quiz.',
+          reattemptWrong: 'Reattempt Incorrect Questions',
+          allCorrectToast: 'Awesome! Zero incorrect questions to reattempt!'
+        },
+        ta: {
+          home: 'முகப்பு', printStudio: 'A4 அச்சு', installApp: 'நிறுவு',
+          pwaBannerText: 'உங்கள் மொபைல் அல்லது கணினியில் TN Maths Quiz செயலியை நிறுவி எளிதாகப் பயிற்சி செய்யுங்கள்!',
+          installNow: 'இப்போதே நிறுவு',
+          directBadge: 'நேரடி வினாடி வினா • பெயர் பதிவு இல்லை • 907 ஒரு மதிப்பெண் வினாக்கள்',
+          heroTitle: 'தமிழ்நாடு பாடத்திட்டம் கணிதம் ஒரு மதிப்பெண் மாஸ்டர்',
+          heroSubtitle: '9, 10 மற்றும் 12-ஆம் வகுப்பு கணித புத்தகப் பின்பகுதி ஒரு மதிப்பெண் வினாக்களை தமிழ் & ஆங்கிலத்தில் NTA தேர்வு முறை, கேம் வினாடி வினா மற்றும் A4 வினாத்தாள் + தனி விடைக்குறிப்புடன் பயிற்சி செய்யுங்கள்.',
+          preparedBy: 'தயாரிப்பு',
+          stepClass: 'வகுப்பைத் தேர்ந்தெடுக்கவும்',
+          stepMode: 'தேர்வு முறையைத் தேர்ந்தெடுக்கவும்',
+          modeGameTitle: 'விளையாட்டு வினாடி வினா + பரிசுகள்',
+          modeGameDesc: 'உடனடி பதில், நாணயங்கள், தொடர் வெற்றி போனஸ், பதக்கங்கள், ஒலி விளைவுகள் மற்றும் விரிவான விளக்கம்.',
+          modeNtaTitle: 'NTA கணினித் தேர்வு முறை (CBT)',
+          modeNtaDesc: 'அசல் NTA தேர்வு போல வினாப் பலகை, சேமி & அடுத்து, மறுபரிசீலனைக் குறியீடு, முழு தேர்வு நேரக்கணிப்பான் & மதிப்பெண் அறிக்கை.',
+          stepUnits: 'அலகுகள் / பாடங்களைத் தேர்ந்தெடுக்கவும்',
+          orderLabel: 'வினாக்களின் வரிசை',
+          orderBook: 'புத்தக வரிசை (Sequential)',
+          orderShuffle: 'கலைக்கப்பட்ட வரிசை (Shuffle)',
+          limitLabel: 'வினாக்களின் எண்ணிக்கை',
+          limitAll: 'தேர்ந்தெடுத்த அனைத்து வினாக்களும்',
+          timerLabel: 'நேர அளவு',
+          timerOff: 'நேரக் கட்டுப்பாடு இல்லை',
+          startQuizBtn: 'நேரடி வினாடி வினாவைத் தொடங்கு',
+          openPrintBtn: 'A4 வினாத்தாள் & தனி விடைக்குறிப்பு',
+          submitFinish: 'முடி / சமர்ப்பி',
+          explanationTitle: 'விரிவான விளக்கம்',
+          prevBtn: 'முந்தைய வினா', nextBtn: 'அடுத்த வினா', clearResp: 'அழி',
+          markReview: 'மறுபரிசீலனை & அடுத்து',
+          ntaPaletteTitle: 'NTA வினாப் பலகை',
+          legAnswered: 'விடையளித்தவை', legNotAnswered: 'விடையளிக்காதவை', legMarked: 'குறித்தவை',
+          legAnsMarked: 'விடை + குறிப்பு', legNotVisited: 'பார்க்காதவை',
+          submitExam: 'NTA தேர்வை சமர்ப்பி',
+          correctLbl: 'சரியானவை', wrongLbl: 'தவறானவை', skippedLbl: 'தவிர்த்தவை',
+          coinsLbl: 'வென்ற நாணயங்கள்', timeTakenLbl: 'எடுத்த நேரம்',
+          retakeQuiz: 'மீண்டும் முழு தேர்வு', printReport: 'அறிக்கை அச்சிடு (A4)',
+          backHome: 'முகப்பு / வகுப்பு மாற்று',
+          reviewHeading: 'விடை ஆய்வு & விளக்கங்கள்',
+          filterAll: 'அனைத்தும்', filterWrong: 'தவறானவை', filterCorrect: 'சரியானவை',
+          filterSkipped: 'தவிர்த்தவை', filterBookmarked: 'சேமித்தவை',
+          printStudioHeading: 'A4 வினாத்தாள் & தனி விடைக்குறிப்பு அச்சு மையம்',
+          printScope: 'அலகுகள் / பகுதி', printLang: 'வினாத்தாள் மொழி', printLayout: 'A4 அமைப்பு',
+          includeExpKey: 'விடைக்குறிப்பில் விரிவான விளக்கங்களைச் சேர்',
+          printPaperOnly: 'வினாத்தாள் மட்டும் அச்சிடு (A4)',
+          printKeyOnly: 'தனி விடைக்குறிப்பு மட்டும் (A4)',
+          printBoth: 'வினாத்தாள் + தனி விடைக்குறிப்பு இரண்டும்',
+          previewPaperTab: 'வினாத்தாள் மாதிரி',
+          previewKeyTab: 'தனி விடைக்குறிப்பு மாதிரி',
+          selectAll: 'அனைத்தும் தேர்ந்தெடு', clearAll: 'அனைத்தும் நீக்கு',
+          correctMsg: 'மிகச் சரி! சரியான விடை!', wrongMsg: 'தவறான விடை! சரியான விடை:',
+          timeUpMsg: 'நேரம் முடிந்தது! சரியான விடை:',
+          noUnitsErr: 'குறைந்தபட்சம் ஒரு அலகையாவது தேர்ந்தெடுக்கவும்!',
+          reattemptWrong: 'தவறான வினாக்களை மீண்டும் முயற்சி செய்',
+          allCorrectToast: 'அருமை! தவறான வினாக்கள் எதுவும் இல்லை!'
+        }
+      };
+
+      const DB = window.TN_MATHS_DB || {};
+
+      const state = {
+        lang: 'en',
+        dark: false,
+        sound: true,
+        selectedClass: '10',
+        selectedMode: 'game', // 'game' | 'nta'
+        selectedChapters: new Set(),
+        view: 'home',
+        fontScale: 1,
+        quiz: null, // active quiz state
+        deferredPrompt: null
+      };
+
+      // Load saved prefs safely
+      try {
+        const savedLang = localStorage.getItem('tn_maths_lang');
+        if (savedLang === 'ta' || savedLang === 'en') state.lang = savedLang;
+        const savedDark = localStorage.getItem('tn_maths_dark');
+        if (savedDark === '1') { state.dark = true; document.body.classList.add('dark'); }
+        const savedClass = localStorage.getItem('tn_maths_class');
+        if (savedClass && DB[savedClass]) state.selectedClass = savedClass;
+      } catch (e) {}
+
+      // Audio Synthesizer (Web Audio API)
+      let audioCtx = null;
+      function playTone(type) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === 'correct') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.setValueAtTime(1318.5, now + 0.09);
+            gain.gain.setValueAtTime(0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.start(now); osc.stop(now + 0.32);
+          } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now); osc.stop(now + 0.3);
+          } else if (type === 'win') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.connect(g); g.connect(audioCtx.destination);
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(f, now + idx * 0.09);
+              g.gain.setValueAtTime(0.2, now + idx * 0.09);
+              g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.25);
+              o.start(now + idx * 0.09); o.stop(now + idx * 0.09 + 0.25);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
+
+      
+      function getImgHtml(q, lang) {
+        const l = lang || state.lang;
+        if (q.svg) {
+          const svgMarkup = typeof q.svg === 'string' ? q.svg : (q.svg[l] || q.svg.en || q.svg.ta);
+          if (svgMarkup) return `<div class="q-svg-box">${svgMarkup}</div>`;
+        }
+        return '';
+      }
+
+      function getCorrectIdx(q, lang) {
+        if (lang === 'ta' && typeof q.ansTa === 'number') return q.ansTa;
+        return q.ans;
+      }
+
+      function optLetters(lang) {
+        return lang === 'ta' ? ['அ', 'ஆ', 'இ', 'ஈ'] : ['A', 'B', 'C', 'D'];
+      }
+
+      function typeset(el) {
+        try {
+          if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            window.MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const wrap = document.getElementById('toast-wrap');
+        const div = document.createElement('div');
+        div.className = 'toast';
+        div.textContent = msg;
+        wrap.appendChild(div);
+        setTimeout(() => div.remove(), 3200);
+      }
+
+      function showModal(title, bodyHtml, buttons) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        const actions = document.getElementById('modal-actions');
+        actions.innerHTML = '';
+        buttons.forEach((b) => {
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-sm ' + (b.cls || 'btn-outline');
+          btn.textContent = b.label;
+          btn.addEventListener('click', () => {
+            closeModal();
+            if (b.onClick) b.onClick();
+          });
+          actions.appendChild(btn);
+        });
+        document.getElementById('app-modal').classList.add('show');
+      }
+      function closeModal() {
+        document.getElementById('app-modal').classList.remove('show');
+      }
+
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        document.getElementById('view-' + viewName).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function applyLanguage() {
+        document.body.classList.toggle('lang-ta', state.lang === 'ta');
+        document.documentElement.lang = state.lang === 'ta' ? 'ta' : 'en';
+        document.getElementById('lang-en').classList.toggle('active', state.lang === 'en');
+        document.getElementById('lang-ta').classList.toggle('active', state.lang === 'ta');
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+        });
+        updateNavClassLabel();
+        renderClassCards();
+        renderChapterSelector();
+        if (state.view === 'quiz' && state.quiz) renderCurrentQuestion();
+        if (state.view === 'result' && state.quiz) renderResultScreen();
+        if (state.view === 'print') {
+          populatePrintScopes();
+          renderPrintPreview();
+        }
+      }
+
+      function updateNavClassLabel() {
+        const meta = DB[state.selectedClass]?.meta;
+        if (meta) document.getElementById('nav-class-label').textContent = meta[state.lang];
+      }
+
+      function selectClass(clsId) {
+        if (!DB[clsId]) return;
+        state.selectedClass = clsId;
+        try { localStorage.setItem('tn_maths_class', clsId); } catch (e) {}
+        state.selectedChapters = new Set(Object.keys(DB[clsId].chapters));
+        updateNavClassLabel();
+        renderClassCards();
+        renderChapterSelector();
+      }
+
+      function renderClassCards() {
+        const wrap = document.getElementById('class-cards');
+        wrap.innerHTML = '';
+        ['6', '7', '8', '9', '10', '11', '12'].forEach((clsId) => {
+          const c = DB[clsId];
+          if (!c) return;
+          const totalQ = Object.values(c.chapters).reduce((s, arr) => s + arr.length, 0);
+          const chCount = Object.keys(c.chapters).length;
+          const card = document.createElement('div');
+          card.className = 'class-card' + (state.selectedClass === clsId ? ' selected' : '');
+          card.innerHTML = `
+            <div class="cls-top">
+              <span class="cls-badge">${clsId}th STD</span>
+              <span class="cls-count">${totalQ} ${state.lang === 'ta' ? 'வினாக்கள்' : 'Questions'}</span>
+            </div>
+            <h3>${c.meta[state.lang]}</h3>
+            <p>${state.lang === 'ta' ? c.meta.subtitleTa : c.meta.subtitleEn} (${chCount} ${state.lang === 'ta' ? 'அலகுகள்' : 'Units'})</p>
+          `;
+          card.addEventListener('click', () => selectClass(clsId));
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderChapterSelector() {
+        const clsObj = DB[state.selectedClass];
+        if (!clsObj) return;
+        const presets = document.getElementById('chapter-presets');
+        const grid = document.getElementById('chapter-grid');
+        presets.innerHTML = '';
+        grid.innerHTML = '';
+
+        const allKeys = Object.keys(clsObj.chapters);
+        const mkChip = (label, onClick) => {
+          const b = document.createElement('button');
+          b.className = 'chip-btn';
+          b.textContent = label;
+          b.addEventListener('click', onClick);
+          presets.appendChild(b);
+        };
+
+        mkChip(t('selectAll'), () => {
+          state.selectedChapters = new Set(allKeys);
+          renderChapterSelector();
+        });
+        mkChip(t('clearAll'), () => {
+          state.selectedChapters = new Set();
+          renderChapterSelector();
+        });
+
+        if (clsObj.meta.volumes) {
+          Object.values(clsObj.meta.volumes).forEach((vol) => {
+            mkChip(vol[state.lang], () => {
+              state.selectedChapters = new Set(vol.chapters);
+              renderChapterSelector();
+            });
+          });
+        }
+
+        let totalSelected = 0;
+        allKeys.forEach((chKey) => {
+          const qArr = clsObj.chapters[chKey];
+          const checked = state.selectedChapters.has(chKey);
+          if (checked) totalSelected += qArr.length;
+          const unitTitle = clsObj.meta.units[chKey] ? clsObj.meta.units[chKey][state.lang] : `Unit ${chKey}`;
+          const lbl = document.createElement('label');
+          lbl.className = 'chapter-item';
+          lbl.innerHTML = `
+            <input type="checkbox" ${checked ? 'checked' : ''} value="${chKey}" />
+            <span>${unitTitle}</span>
+            <span class="ch-qcount">${qArr.length} Q</span>
+          `;
+          lbl.querySelector('input').addEventListener('change', (e) => {
+            if (e.target.checked) state.selectedChapters.add(chKey);
+            else state.selectedChapters.delete(chKey);
+            updateSelectedSummary();
+          });
+          grid.appendChild(lbl);
+        });
+        updateSelectedSummary();
+      }
+
+      function updateSelectedSummary() {
+        const clsObj = DB[state.selectedClass];
+        let count = 0;
+        state.selectedChapters.forEach((k) => { if (clsObj.chapters[k]) count += clsObj.chapters[k].length; });
+        const fromEl = document.getElementById('opt-q-from');
+        const toEl = document.getElementById('opt-q-to');
+        if (fromEl && toEl) {
+          fromEl.max = Math.max(1, count);
+          toEl.max = Math.max(1, count);
+          fromEl.value = 1;
+          toEl.value = Math.max(1, count);
+        }
+        document.getElementById('selected-q-summary').textContent =
+          state.lang === 'ta' ? `தேர்ந்தெடுத்த வினாக்கள்: ${count} (Q.1 – Q.${count})` : `Selected: ${count} Questions (Q.1 – Q.${count})`;
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // ==================== QUIZ ENGINE ====================
+      function stopQuizTimer() {
+        if (state.quiz && state.quiz.timerId) {
+          clearInterval(state.quiz.timerId);
+          state.quiz.timerId = null;
+        }
+      }
+
+      function startQuiz(customQuestions = null, isReattempt = false) {
+        stopQuizTimer();
+        const clsObj = DB[state.selectedClass];
+        let pool = [];
+
+        if (customQuestions) {
+          pool = customQuestions.map((item) => ({ ...item }));
+        } else {
+          if (state.selectedChapters.size === 0) {
+            showToast(t('noUnitsErr'));
+            return;
+          }
+          const orderedKeys = Object.keys(clsObj.chapters).filter((k) => state.selectedChapters.has(k));
+          orderedKeys.forEach((chKey) => {
+            const unitMeta = clsObj.meta.units[chKey];
+            clsObj.chapters[chKey].forEach((q, idx) => {
+              pool.push({
+                ...q,
+                chKey,
+                unitTitle: unitMeta,
+                origIdx: idx + 1
+              });
+            });
+          });
+
+          const qFrom = Math.max(1, parseInt(document.getElementById('opt-q-from')?.value, 10) || 1);
+          const qTo = Math.min(pool.length, Math.max(qFrom, parseInt(document.getElementById('opt-q-to')?.value, 10) || pool.length));
+          pool = pool.slice(qFrom - 1, qTo);
+          const order = document.getElementById('opt-order').value;
+          if (order === 'shuffle') pool = shuffle(pool);
+
+          const limitVal = document.getElementById('opt-limit').value;
+          if (limitVal !== 'all') pool = pool.slice(0, Number(limitVal));
+        }
+
+        if (pool.length === 0) {
+          showToast(t('noUnitsErr'));
+          return;
+        }
+
+        const perQSec = Number(document.getElementById('opt-timer').value);
+        const mode = state.selectedMode;
+
+        state.quiz = {
+          clsId: state.selectedClass,
+          mode,
+          isReattempt,
+          questions: pool,
+          idx: 0,
+          responses: pool.map(() => ({
+            visited: false,
+            selected: null,
+            selectedLang: null,
+            locked: false,
+            marked: false,
+            bookmarked: false,
+            timedOut: false
+          })),
+          coins: 0,
+          streak: 0,
+          maxStreak: 0,
+          perQSec,
+          timeLeft: mode === 'nta' ? (perQSec > 0 ? perQSec * pool.length : 0) : perQSec,
+          elapsedSec: 0,
+          startTime: Date.now(),
+          timerId: null
+        };
+
+        // Configure NTA vs Game UI
+        const layout = document.getElementById('quiz-layout');
+        const ntaSidebar = document.getElementById('nta-sidebar');
+        const btnClear = document.getElementById('btn-clear-resp');
+        const btnMark = document.getElementById('btn-mark-review');
+        const coinsPill = document.getElementById('qz-coins-pill');
+        const streakPill = document.getElementById('qz-streak-pill');
+
+        if (mode === 'nta') {
+          layout.classList.add('nta-active');
+          ntaSidebar.style.display = 'block';
+          btnClear.style.display = 'inline-flex';
+          btnMark.style.display = 'inline-flex';
+          coinsPill.style.display = 'none';
+          streakPill.style.display = 'none';
+        } else {
+          layout.classList.remove('nta-active');
+          ntaSidebar.style.display = 'none';
+          btnClear.style.display = 'none';
+          btnMark.style.display = 'none';
+          coinsPill.style.display = 'inline-flex';
+          streakPill.style.display = 'none';
+        }
+
+        switchView('quiz');
+        renderCurrentQuestion();
+        startQuizTimer();
+      }
+
+      function startQuizTimer() {
+        stopQuizTimer();
+        const qz = state.quiz;
+        if (!qz) return;
+        const timerPill = document.getElementById('qz-timer-pill');
+        if (qz.perQSec === 0) {
+          timerPill.style.display = 'none';
+          return;
+        }
+        timerPill.style.display = 'inline-flex';
+        updateTimerDisplay();
+
+        qz.timerId = setInterval(() => {
+          if (!state.quiz) return;
+          if (qz.mode === 'game') {
+            const resp = qz.responses[qz.idx];
+            if (resp.locked) return;
+            qz.timeLeft--;
+            updateTimerDisplay();
+            if (qz.timeLeft <= 0) {
+              handleGameTimeout();
+            }
+          } else {
+            qz.timeLeft--;
+            updateTimerDisplay();
+            if (qz.timeLeft <= 0) {
+              stopQuizTimer();
+              showToast(state.lang === 'ta' ? 'நேரம் முடிந்தது! தேர்வு சமர்ப்பிக்கப்படுகிறது...' : "Time's up! Submitting NTA exam...");
+              finishQuiz();
+            }
+          }
+        }, 1000);
+      }
+
+      function updateTimerDisplay() {
+        const qz = state.quiz;
+        if (!qz) return;
+        const pill = document.getElementById('qz-timer-pill');
+        const val = document.getElementById('qz-timer-val');
+        const secs = Math.max(0, qz.timeLeft);
+        const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+        const ss = String(secs % 60).padStart(2, '0');
+        val.textContent = `${mm}:${ss}`;
+        const low = qz.mode === 'game' ? secs <= 10 : secs <= 60;
+        pill.classList.toggle('low', low);
+      }
+
+      function renderCurrentQuestion() {
+        const qz = state.quiz;
+        if (!qz) return;
+        const q = qz.questions[qz.idx];
+        const resp = qz.responses[qz.idx];
+        resp.visited = true;
+
+        const clsMeta = DB[qz.clsId].meta;
+        document.getElementById('qz-class-pill').textContent = clsMeta[state.lang];
+        document.getElementById('qz-mode-pill').textContent =
+          qz.mode === 'nta'
+            ? (state.lang === 'ta' ? 'NTA தேர்வு முறை' : 'NTA CBT Mode')
+            : (state.lang === 'ta' ? 'கேம் வினாடி வினா' : 'Game Mode');
+        document.getElementById('qz-counter-pill').textContent = `${qz.idx + 1} / ${qz.questions.length}`;
+        document.getElementById('qz-coins-val').textContent = qz.coins;
+
+        const streakPill = document.getElementById('qz-streak-pill');
+        if (qz.mode === 'game' && qz.streak >= 2) {
+          streakPill.style.display = 'inline-flex';
+          document.getElementById('qz-streak-val').textContent = qz.streak;
+        } else {
+          streakPill.style.display = 'none';
+        }
+
+        const pct = ((qz.idx + 1) / qz.questions.length) * 100;
+        document.getElementById('qz-progress-fill').style.width = pct + '%';
+
+        document.getElementById('qz-chapter-tag').textContent = q.unitTitle ? q.unitTitle[state.lang] : `Unit ${q.chKey}`;
+
+        const bmBtn = document.getElementById('btn-bookmark');
+        bmBtn.classList.toggle('active', resp.bookmarked);
+        bmBtn.innerHTML = resp.bookmarked ? '🔖' : '📑';
+
+        // Question Prompt + optional SVG
+        let promptHtml = `<span>${qz.idx + 1}. </span>${q.q[state.lang]}`;
+        promptHtml += getImgHtml(q, state.lang);
+        document.getElementById('qz-prompt').innerHTML = promptHtml;
+
+        // Options
+        const optsWrap = document.getElementById('qz-options');
+        optsWrap.innerHTML = '';
+        const letters = optLetters(state.lang);
+        const correctIdx = getCorrectIdx(q, state.lang);
+
+        q.opts[state.lang].forEach((optText, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          btn.innerHTML = `<span class="opt-alpha">${letters[i]}</span><span class="opt-content">${optText}</span>`;
+
+          if (qz.mode === 'game') {
+            if (resp.locked) {
+              btn.disabled = true;
+              if (i === correctIdx) btn.classList.add('correct');
+              else if (resp.selected === i) btn.classList.add('wrong');
+            } else {
+              btn.addEventListener('click', () => handleGameAnswer(i));
+            }
+          } else {
+            if (resp.selected === i) btn.classList.add('selected');
+            btn.addEventListener('click', () => {
+              resp.selected = i;
+              resp.selectedLang = state.lang;
+              renderCurrentQuestion();
+            });
+          }
+          optsWrap.appendChild(btn);
+        });
+
+        // Feedback & Explanation (Game Mode only)
+        const fb = document.getElementById('qz-feedback');
+        const expCard = document.getElementById('qz-exp-card');
+        if (qz.mode === 'game' && resp.locked) {
+          const isCorrect = !resp.timedOut && resp.selected === correctIdx;
+          fb.className = 'feedback-banner ' + (isCorrect ? 'ok' : 'bad');
+          if (resp.timedOut) {
+            fb.innerHTML = `${t('timeUpMsg')} <b>(${letters[correctIdx]}) ${q.opts[state.lang][correctIdx]}</b>`;
+          } else if (isCorrect) {
+            fb.innerHTML = `✅ ${t('correctMsg')}`;
+          } else {
+            fb.innerHTML = `❌ ${t('wrongMsg')} <b>(${letters[correctIdx]}) ${q.opts[state.lang][correctIdx]}</b>`;
+          }
+          const expTxt = q.exp && q.exp[state.lang] ? q.exp[state.lang] : (state.lang === 'ta' ? `சரியான விடை: ${q.opts.ta[correctIdx]}` : `Verified Correct Answer: ${q.opts.en[correctIdx]}`);
+          document.getElementById('qz-exp-body').innerHTML = expTxt;
+          expCard.classList.add('show');
+        } else {
+          fb.className = 'feedback-banner';
+          fb.innerHTML = '';
+          expCard.classList.remove('show');
+        }
+
+        // Prev / Next buttons
+        document.getElementById('btn-prev-q').disabled = qz.idx === 0;
+        const nextBtn = document.getElementById('btn-next-q');
+        if (qz.idx === qz.questions.length - 1) {
+          nextBtn.innerHTML = `🏁 ${t('submitFinish')}`;
+        } else {
+          nextBtn.innerHTML = `${qz.mode === 'nta' ? (state.lang === 'ta' ? 'சேமி & அடுத்து' : 'Save & Next') : t('nextBtn')} ➡️`;
+        }
+
+        if (qz.mode === 'nta') renderNtaPalette();
+        typeset(document.getElementById('question-card'));
+      }
+
+      function handleGameAnswer(optIdx) {
+        const qz = state.quiz;
+        const q = qz.questions[qz.idx];
+        const resp = qz.responses[qz.idx];
+        if (resp.locked) return;
+
+        resp.selected = optIdx;
+        resp.selectedLang = state.lang;
+        resp.locked = true;
+        const correctIdx = getCorrectIdx(q, state.lang);
+        const isCorrect = optIdx === correctIdx;
+
+        if (isCorrect) {
+          qz.streak++;
+          if (qz.streak > qz.maxStreak) qz.maxStreak = qz.streak;
+          const mult = qz.streak >= 5 ? 3 : qz.streak >= 3 ? 2 : 1;
+          const bonus = qz.perQSec > 0 ? Math.max(0, qz.timeLeft) : 10;
+          const earned = (10 + bonus) * mult;
+          qz.coins += earned;
+          playTone('correct');
+          showToast(`+${earned} Coins! ${mult > 1 ? `🔥 ${mult}x Streak!` : ''}`);
+          try {
+            if (typeof confetti === 'function') {
+              confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+            }
+          } catch (e) {}
+        } else {
+          qz.streak = 0;
+          playTone('wrong');
+        }
+        renderCurrentQuestion();
+      }
+
+      function handleGameTimeout() {
+        const qz = state.quiz;
+        const resp = qz.responses[qz.idx];
+        if (resp.locked) return;
+        resp.locked = true;
+        resp.timedOut = true;
+        qz.streak = 0;
+        playTone('wrong');
+        renderCurrentQuestion();
+      }
+
+      function goToQuestion(newIdx) {
+        const qz = state.quiz;
+        if (!qz || newIdx < 0 || newIdx >= qz.questions.length) return;
+        qz.idx = newIdx;
+        if (qz.mode === 'game' && qz.perQSec > 0) {
+          qz.timeLeft = qz.responses[qz.idx].locked ? 0 : qz.perQSec;
+          updateTimerDisplay();
+        }
+        renderCurrentQuestion();
+      }
+
+      function renderNtaPalette() {
+        const qz = state.quiz;
+        const grid = document.getElementById('nta-palette-grid');
+        grid.innerHTML = '';
+        let cAns = 0, cNotAns = 0, cMark = 0, cAnsMark = 0, cNotVis = 0;
+
+        qz.responses.forEach((r, i) => {
+          let cls = 'st-not-visited';
+          if (!r.visited) { cNotVis++; cls = 'st-not-visited'; }
+          else if (r.selected !== null && r.marked) { cAnsMark++; cls = 'st-ans-marked'; }
+          else if (r.marked) { cMark++; cls = 'st-marked'; }
+          else if (r.selected !== null) { cAns++; cls = 'st-answered'; }
+          else { cNotAns++; cls = 'st-not-answered'; }
+
+          const b = document.createElement('button');
+          b.className = `pal-btn ${cls}` + (i === qz.idx ? ' current' : '');
+          b.textContent = i + 1;
+          b.addEventListener('click', () => goToQuestion(i));
+          grid.appendChild(b);
+        });
+
+        document.getElementById('leg-ans').textContent = cAns;
+        document.getElementById('leg-notans').textContent = cNotAns;
+        document.getElementById('leg-marked').textContent = cMark;
+        document.getElementById('leg-ansmarked').textContent = cAnsMark;
+        document.getElementById('leg-notvis').textContent = cNotVis;
+      }
+
+      function confirmSubmitQuiz() {
+        const qz = state.quiz;
+        if (!qz) return;
+        const answered = qz.responses.filter((r) => r.selected !== null).length;
+        const marked = qz.responses.filter((r) => r.marked).length;
+        const remaining = qz.questions.length - answered;
+        const body = state.lang === 'ta'
+          ? `மொத்த வினாக்கள்: <b>${qz.questions.length}</b><br>விடையளித்தவை: <b>${answered}</b> | விடையளிக்காதவை: <b>${remaining}</b>${qz.mode === 'nta' ? ` | மறுபரிசீலனை: <b>${marked}</b>` : ''}<br><br>தேர்வை சமர்ப்பிக்க விரும்புகிறீர்களா?`
+          : `Total Questions: <b>${qz.questions.length}</b><br>Answered: <b>${answered}</b> | Unanswered: <b>${remaining}</b>${qz.mode === 'nta' ? ` | Marked: <b>${marked}</b>` : ''}<br><br>Are you ready to submit and view your final marks?`;
+
+        showModal(
+          state.lang === 'ta' ? 'தேர்வை சமர்ப்பிக்கவா?' : 'Submit Quiz?',
+          body,
+          [
+            { label: state.lang === 'ta' ? 'தொடர்' : 'Continue Quiz', cls: 'btn-outline' },
+            { label: state.lang === 'ta' ? 'சமர்ப்பி' : 'Submit Now', cls: 'btn-primary', onClick: finishQuiz }
+          ]
+        );
+      }
+
+      function finishQuiz() {
+        stopQuizTimer();
+        const qz = state.quiz;
+        if (!qz) return;
+        qz.elapsedSec = Math.max(1, Math.round((Date.now() - qz.startTime) / 1000));
+        switchView('result');
+        renderResultScreen();
+      }
+
+      function renderResultScreen(filter = 'all') {
+        const qz = state.quiz;
+        if (!qz) return;
+        let correct = 0, wrong = 0, skipped = 0;
+
+        qz.questions.forEach((q, i) => {
+          const r = qz.responses[i];
+          const evalLang = r.selectedLang || state.lang;
+          const corrIdx = getCorrectIdx(q, evalLang);
+          if (r.selected === null) skipped++;
+          else if (r.selected === corrIdx) correct++;
+          else wrong++;
+        });
+
+        const total = qz.questions.length;
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+        const clsMeta = DB[qz.clsId].meta;
+        document.getElementById('res-title').textContent = state.lang === 'ta' ? '🎉 தேர்வு முடிவுகள் & மதிப்பெண்' : '🎉 Quiz Results & Marks';
+        document.getElementById('res-subtitle').textContent = `${clsMeta[state.lang]} • ${qz.mode === 'nta' ? 'NTA CBT Mode' : 'Game Quiz Mode'}${qz.isReattempt ? (state.lang === 'ta' ? ' (தவறான வினா மறுமுயற்சி)' : ' (Incorrect Reattempt)') : ''}`;
+
+        document.getElementById('res-ring').style.setProperty('--pct', pct + '%');
+        document.getElementById('res-pct').textContent = pct + '%';
+        document.getElementById('res-score-frac').textContent = `${correct} / ${total}`;
+
+        let remark = '';
+        if (pct >= 90) remark = state.lang === 'ta' ? '🏆 அபார சாதனை! முழு மதிப்பெண் நோக்கி!' : '🏆 Outstanding! Centum Ready!';
+        else if (pct >= 75) remark = state.lang === 'ta' ? '🌟 மிகச் சிறப்பு! தொடர்ந்து பயிற்சி செய்யுங்கள்!' : '🌟 Excellent Work! Keep it up!';
+        else if (pct >= 50) remark = state.lang === 'ta' ? '👍 நன்று! தவறான வினாக்களை மீண்டும் முயற்சி செய்யுங்கள்.' : '👍 Good Effort! Reattempt incorrect questions to master them.';
+        else remark = state.lang === 'ta' ? '💪 விடாமுயற்சி தேவை! தவறான வினாக்களை மீண்டும் பயிற்சி செய்யுங்கள்.' : '💪 Keep Practicing! Use Reattempt Incorrect Questions below.';
+        document.getElementById('res-remark').textContent = remark;
+
+        // Badges
+        const badgesWrap = document.getElementById('res-badges');
+        badgesWrap.innerHTML = '';
+        const badges = [];
+        if (pct === 100) badges.push(state.lang === 'ta' ? '👑 100% சதம் நாயகன்' : '👑 Centum Master');
+        if (qz.maxStreak >= 5) badges.push(state.lang === 'ta' ? `🔥 ${qz.maxStreak} தொடர் வெற்றி` : `🔥 ${qz.maxStreak}-Streak Champion`);
+        if (correct >= 10) badges.push(state.lang === 'ta' ? '⭐ கணித நட்சத்திரம்' : '⭐ Maths Star');
+        if (qz.mode === 'nta') badges.push('🖥️ NTA Mock Finisher');
+        badges.forEach((b) => {
+          const sp = document.createElement('span');
+          sp.className = 'ach-badge';
+          sp.textContent = b;
+          badgesWrap.appendChild(sp);
+        });
+
+        if (pct >= 60) {
+          playTone('win');
+          try { if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 80, origin: { y: 0.5 } }); } catch (e) {}
+        }
+
+        document.getElementById('stat-correct').textContent = correct;
+        document.getElementById('stat-wrong').textContent = wrong;
+        document.getElementById('stat-skipped').textContent = skipped;
+        document.getElementById('stat-coins').textContent = qz.mode === 'game' ? qz.coins : (correct * 10);
+        const mins = Math.floor(qz.elapsedSec / 60);
+        const secs = qz.elapsedSec % 60;
+        document.getElementById('stat-time').textContent = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+
+        const missedCount = wrong + skipped;
+        const reBtn = document.getElementById('btn-reattempt-wrong');
+        document.getElementById('reattempt-wrong-label').textContent =
+          `${t('reattemptWrong')} (${missedCount})`;
+        reBtn.style.display = missedCount > 0 ? 'inline-flex' : 'none';
+
+        // Render Answer Review List
+        renderReviewList(filter);
+      }
+
+      function renderReviewList(filter) {
+        const qz = state.quiz;
+        const wrap = document.getElementById('review-list');
+        wrap.innerHTML = '';
+        const letters = optLetters(state.lang);
+
+        let shown = 0;
+        qz.questions.forEach((q, i) => {
+          const r = qz.responses[i];
+          const evalLang = r.selectedLang || state.lang;
+          const corrEvalIdx = getCorrectIdx(q, evalLang);
+          const corrDisplayIdx = getCorrectIdx(q, state.lang);
+          const status = r.selected === null ? 'skipped' : (r.selected === corrEvalIdx ? 'correct' : 'wrong');
+
+          if (filter === 'wrong' && status !== 'wrong') return;
+          if (filter === 'correct' && status !== 'correct') return;
+          if (filter === 'skipped' && status !== 'skipped') return;
+          if (filter === 'bookmarked' && !r.bookmarked) return;
+
+          shown++;
+          const userAnsText = r.selected === null
+            ? (state.lang === 'ta' ? 'விடையளிக்கவில்லை' : 'Skipped / Not Attempted')
+            : `(${letters[r.selected]}) ${q.opts[state.lang][r.selected] || ''}`;
+          const corrAnsText = `(${letters[corrDisplayIdx]}) ${q.opts[state.lang][corrDisplayIdx]}`;
+          const expTxt = q.exp && q.exp[state.lang] ? q.exp[state.lang] : '';
+
+          const div = document.createElement('div');
+          div.className = `review-card ${status === 'correct' ? 'is-correct' : status === 'wrong' ? 'is-wrong' : 'is-skip'}`;
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span class="q-chapter-tag">Q${i + 1} • ${q.unitTitle ? q.unitTitle[state.lang] : ''}</span>
+              <span style="font-weight:800;font-size:13px;color:${status === 'correct' ? 'var(--success)' : status === 'wrong' ? 'var(--danger)' : '#64748b'};">
+                ${status === 'correct' ? '✅ ' + t('correctLbl') : status === 'wrong' ? '❌ ' + t('wrongLbl') : '⚪ ' + t('skippedLbl')}
+              </span>
+            </div>
+            <div style="font-weight:700;margin-bottom:10px;">${q.q[state.lang]}</div>
+            ${getImgHtml(q, state.lang)}
+            <div style="font-size:14px;margin-bottom:4px;"><b>${state.lang === 'ta' ? 'உங்கள் விடை:' : 'Your Answer:'}</b> ${userAnsText}</div>
+            <div style="font-size:14px;color:var(--success);margin-bottom:8px;"><b>${state.lang === 'ta' ? 'சரியான விடை:' : 'Correct Answer:'}</b> ${corrAnsText}</div>
+            ${expTxt ? `<div style="font-size:13.5px;background:var(--bg-subtle);padding:10px 12px;border-radius:8px;border-left:3px solid var(--brand-2);"><b>💡 ${t('explanationTitle')}:</b> ${expTxt}</div>` : ''}
+          `;
+          wrap.appendChild(div);
+        });
+
+        if (shown === 0) {
+          wrap.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">${state.lang === 'ta' ? 'இந்த பிரிவில் வினாக்கள் இல்லை.' : 'No questions match this filter.'}</p>`;
+        }
+        typeset(wrap);
+      }
+
+      function reattemptIncorrect() {
+        const qz = state.quiz;
+        if (!qz) return;
+        const missed = [];
+        qz.questions.forEach((q, i) => {
+          const r = qz.responses[i];
+          const evalLang = r.selectedLang || state.lang;
+          const corrIdx = getCorrectIdx(q, evalLang);
+          if (r.selected === null || r.selected !== corrIdx) {
+            missed.push(q);
+          }
+        });
+        if (missed.length === 0) {
+          showToast(t('allCorrectToast'));
+          return;
+        }
+        startQuiz(missed, true);
+      }
+
+      // ==================== A4 PRINT STUDIO ====================
+      function openPrintStudio() {
+        stopQuizTimer();
+        document.getElementById('pr-class').value = state.selectedClass;
+        populatePrintScopes();
+        switchView('print');
+        renderPrintPreview();
+      }
+
+      function populatePrintScopes() {
+        const clsId = document.getElementById('pr-class').value;
+        const clsObj = DB[clsId];
+        const sel = document.getElementById('pr-scope');
+        const prev = sel.value;
+        sel.innerHTML = '';
+
+        const addOpt = (val, text) => {
+          const o = document.createElement('option');
+          o.value = val; o.textContent = text;
+          sel.appendChild(o);
+        };
+
+        const totalQ = Object.values(clsObj.chapters).reduce((s, a) => s + a.length, 0);
+        addOpt('all', state.lang === 'ta' ? `முழு பாடத்திட்டம் (${totalQ} வினாக்கள்)` : `Full Syllabus (All ${totalQ} Qs)`);
+
+        if (clsObj.meta.volumes) {
+          Object.entries(clsObj.meta.volumes).forEach(([vk, v]) => {
+            addOpt(vk, v[state.lang]);
+          });
+        }
+        Object.keys(clsObj.chapters).forEach((chKey) => {
+          const title = clsObj.meta.units[chKey][state.lang];
+          addOpt('ch_' + chKey, `${title} (${clsObj.chapters[chKey].length} Qs)`);
+        });
+
+        if (prev && Array.from(sel.options).some((o) => o.value === prev)) sel.value = prev;
+        syncPrintRange();
+      }
+
+      function syncPrintRange() {
+        const clsId = document.getElementById('pr-class').value;
+        const scope = document.getElementById('pr-scope').value;
+        const clsObj = DB[clsId];
+        if (!clsObj) return;
+        let keys = Object.keys(clsObj.chapters);
+        if (scope.startsWith('ch_')) keys = [scope.replace('ch_', '')];
+        else if (clsObj.meta.volumes && clsObj.meta.volumes[scope]) keys = clsObj.meta.volumes[scope].chapters;
+        let total = 0;
+        keys.forEach((k) => { if (clsObj.chapters[k]) total += clsObj.chapters[k].length; });
+        const fEl = document.getElementById('pr-from');
+        const tEl = document.getElementById('pr-to');
+        if (fEl && tEl) {
+          fEl.min = 1; fEl.max = Math.max(1, total); fEl.value = 1;
+          tEl.min = 1; tEl.max = Math.max(1, total); tEl.value = Math.max(1, total);
+        }
+      }
+
+      function renderPrintPreview() {
+        const clsId = document.getElementById('pr-class').value;
+        const scope = document.getElementById('pr-scope').value;
+        const langChoice = document.getElementById('pr-lang').value;
+        const layout = document.getElementById('pr-layout').value;
+        const order = document.getElementById('pr-order').value;
+        const limit = document.getElementById('pr-limit').value;
+        const includeExp = document.getElementById('pr-include-exp').checked;
+        const schoolName = (document.getElementById('pr-school')?.value || 'GOVERNMENT HIGHER SECONDARY SCHOOL').trim();
+        const examTitle = (document.getElementById('pr-exam-title')?.value || 'ONE-MARK REVISION TEST – 2026').trim();
+        const teacherFooter = (document.getElementById('pr-teacher')?.value || 'Y. Seenivasan, M.Sc., B.Ed.').trim();
+        const optStyle = document.getElementById('pr-opt-style')?.value || 'auto';
+        const fontPt = parseFloat(document.getElementById('pr-font-size')?.value || '10.5') || 10.5;
+        const fontValEl = document.getElementById('pr-font-val');
+        if (fontValEl) fontValEl.textContent = fontPt + 'pt';
+
+        // Single clean running footer via @page ONLY + dynamic print font size
+        const dynStyle = document.getElementById('dynamic-print-page-style');
+        if (dynStyle) {
+          const safeFooter = teacherFooter.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+          dynStyle.textContent = `@page { size: A4 portrait; margin: 10mm 11mm 14mm 11mm; @bottom-left { content: "${safeFooter}"; font-family: 'Times New Roman', 'Noto Serif Tamil', serif; font-size: 8.5pt; font-weight: 700; color: #1e293b; border-top: 0.6pt solid #64748b; padding-top: 2px; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: 'Times New Roman', serif; font-size: 8.5pt; font-weight: 700; color: #0f172a; border-top: 0.6pt solid #64748b; padding-top: 2px; } }`;
+        }
+
+        const clsObj = DB[clsId];
+        let keys = Object.keys(clsObj.chapters);
+        if (scope.startsWith('ch_')) keys = [scope.replace('ch_', '')];
+        else if (clsObj.meta.volumes && clsObj.meta.volumes[scope]) keys = clsObj.meta.volumes[scope].chapters;
+
+        let qs = [];
+        keys.forEach((k) => {
+          clsObj.chapters[k].forEach((q) => qs.push({ ...q, chKey: k }));
+        });
+
+        // Apply Question Range (From Q.No -> To Q.No)
+        const totalInScope = qs.length;
+        const pFrom = Math.max(1, Math.min(totalInScope, parseInt(document.getElementById('pr-from')?.value, 10) || 1));
+        const pTo = Math.max(pFrom, Math.min(totalInScope, parseInt(document.getElementById('pr-to')?.value, 10) || totalInScope));
+        qs = qs.slice(pFrom - 1, pTo);
+
+        if (order === 'shuffle') qs = shuffle(qs);
+        if (limit !== 'all') qs = qs.slice(0, Number(limit));
+
+        const pLang = langChoice === 'current' ? state.lang : langChoice;
+        const isBi = pLang === 'both';
+        const scopeLabel = document.getElementById('pr-scope').selectedOptions[0]?.textContent || '';
+        const rangeTag = (pFrom > 1 || pTo < totalInScope) ? ` • Q.${pFrom} to Q.${pTo}` : '';
+
+        const headerTitle = isBi
+          ? `${clsObj.meta.en} / ${clsObj.meta.ta} — MATHEMATICS`
+          : (pLang === 'ta' ? `${clsObj.meta.ta} — கணிதம் (ஒரு மதிப்பெண் வினாத்தாள்)` : `${clsObj.meta.en} — MATHEMATICS (ONE-MARK QUESTION PAPER)`);
+
+        const paperEl = document.getElementById('print-paper-section');
+        const keyEl = document.getElementById('print-key-section');
+        paperEl.style.setProperty('--print-fs', fontPt + 'pt');
+        keyEl.style.setProperty('--print-fs', fontPt + 'pt');
+
+        const escHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const visibleLen = (s) => {
+          // Approximate rendered character width (strip HTML tags & LaTeX command names)
+          return String(s || '')
+            .replace(/<[^>]+>/g, '')
+            .replace(/\[a-zA-Z]+/g, 'x')
+            .replace(/[{}$]/g, '')
+            .trim().length;
+        };
+
+        // Smart Auto-Adjust per question: 4-col (spacious 1 row) / 2-col (balanced) / 1-col (long text)
+        const pickOptClass = (optStrings, hasSideDiag) => {
+          if (optStyle === 'onecol') return 'paper-opts opts-grid-1';
+          if (optStyle === 'twocol') return layout === 'two' ? 'paper-opts opts-grid-1' : 'paper-opts opts-grid-2';
+          const maxLen = Math.max(...optStrings.map(visibleLen));
+          const sumLen = optStrings.reduce((a, b) => a + visibleLen(b), 0);
+          if (layout === 'two') {
+            if (maxLen <= 10 && sumLen <= 34 && !hasSideDiag) return 'paper-opts opts-grid-4';
+            if (maxLen <= 22 && !hasSideDiag) return 'paper-opts opts-grid-2';
+            return 'paper-opts opts-grid-1';
+          }
+          if (!hasSideDiag && maxLen <= 16 && sumLen <= 56) return 'paper-opts opts-grid-4';
+          if (hasSideDiag && maxLen <= 11 && sumLen <= 38) return 'paper-opts opts-grid-4';
+          if (maxLen <= 42) return 'paper-opts opts-grid-2';
+          return 'paper-opts opts-grid-1';
+        };
+
+        const renderQWithDiag = (qHtml, optsHtml, optCls, q, langForImg) => {
+          const diagHtml = getImgHtml(q, langForImg);
+          if (!diagHtml) {
+            return `<div class="paper-q-item">${qHtml}<div class="${optCls}">${optsHtml}</div></div>`;
+          }
+          const isWide = /viewBox="0 0 (?:3[5-9]\d|[4-9]\d\d)/.test(diagHtml);
+          if (isWide) {
+            return `<div class="paper-q-item">${qHtml}<div class="paper-q-diag-wide">${diagHtml}</div><div class="${optCls}">${optsHtml}</div></div>`;
+          }
+          return `<div class="paper-q-item"><div class="paper-q-row"><div class="paper-q-main">${qHtml}<div class="${optCls}">${optsHtml}</div></div><div class="paper-q-diag">${diagHtml}</div></div></div>`;
+        };
+
+        let paperHtml = `
+          <div class="paper-header">
+            ${schoolName ? `<div class="paper-school-title">${escHtml(schoolName)}</div>` : ''}
+            ${examTitle ? `<div class="paper-exam-sub">${escHtml(examTitle)}</div>` : ''}
+            <h2>${headerTitle}</h2>
+            <p>${escHtml(scopeLabel)}${escHtml(rangeTag)} • Tamil Nadu State Board</p>
+            <div class="paper-meta-bar">
+              <span>${pLang === 'ta' ? 'பெயர்: ________________________' : 'Name: ________________________'}</span>
+              <span>${pLang === 'ta' ? `மொத்த மதிப்பெண்கள்: ${qs.length}` : `Max. Marks: ${qs.length}`}</span>
+              <span>${pLang === 'ta' ? `நேரம்: ${Math.max(15, qs.length)} நிமிடம்` : `Time: ${Math.max(15, qs.length)} Mins`}</span>
+            </div>
+          </div>
+          <div class="paper-questions ${layout === 'two' ? 'two-col' : ''}">
+        `;
+
+        let keyHtml = `
+          <div class="paper-header">
+            ${schoolName ? `<div class="paper-school-title">${escHtml(schoolName)}</div>` : ''}
+            <h2>${pLang === 'ta' ? `${clsObj.meta.ta} கணிதம் — தனி விடைக்குறிப்பு (ANSWER KEY)` : `${clsObj.meta.en} MATHEMATICS — SEPARATE ANSWER KEY`}</h2>
+            <p>${escHtml(scopeLabel)}${escHtml(rangeTag)} • Total Questions: ${qs.length}</p>
+          </div>
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th style="width:48px;">Q.No</th>
+                <th style="width:54px;">Opt</th>
+                <th>${pLang === 'ta' ? 'சரியான விடை (Correct Answer)' : 'Correct Answer'}</th>
+                ${includeExp ? `<th>${pLang === 'ta' ? 'விளக்கம் (Explanation)' : 'Explanation'}</th>` : ''}
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        const lEn = ['a', 'b', 'c', 'd'];
+        const lTa = ['அ', 'ஆ', 'இ', 'ஈ'];
+
+        qs.forEach((q, idx) => {
+          const num = idx + 1;
+          const hasSideDiag = Boolean(q.svg) && !(typeof q.svg === 'string' && /viewBox="0 0 (?:3[5-9]\d|[4-9]\d\d)/.test(q.svg));
+          if (isBi) {
+            const biTexts = q.opts.en.map((o, oi) => `${o}${q.opts.ta[oi] && q.opts.ta[oi] !== o ? ' / ' + q.opts.ta[oi] : ''}`);
+            const optCls = pickOptClass(biTexts, hasSideDiag);
+            const optsBi = biTexts.map((txt, oi) => `<div><b>(${lEn[oi]})</b> ${txt}</div>`).join('');
+            const qHtml = `<div><b>${num}.</b> ${q.q.en}${q.q.ta && q.q.ta !== q.q.en ? `<br><span style="color:#334155;">${q.q.ta}</span>` : ''}</div>`;
+            paperHtml += renderQWithDiag(qHtml, optsBi, optCls, q, 'en');
+            const cEn = getCorrectIdx(q, 'en');
+            const cTa = getCorrectIdx(q, 'ta');
+            keyHtml += `
+              <tr>
+                <td><b>${num}</b></td>
+                <td><b>(${lEn[cEn]})</b></td>
+                <td>${q.opts.en[cEn]}${q.opts.ta[cTa] && q.opts.ta[cTa] !== q.opts.en[cEn] ? ' / ' + q.opts.ta[cTa] : ''}</td>
+                ${includeExp ? `<td style="font-size:11px;">${q.exp?.en || ''}</td>` : ''}
+              </tr>
+            `;
+          } else {
+            const letters = pLang === 'ta' ? lTa : lEn;
+            const optArr = q.opts[pLang];
+            const optCls = pickOptClass(optArr, hasSideDiag);
+            const optsHtml = optArr.map((o, oi) => `<div><b>(${letters[oi]})</b> ${o}</div>`).join('');
+            const qHtml = `<div><b>${num}.</b> ${q.q[pLang]}</div>`;
+            paperHtml += renderQWithDiag(qHtml, optsHtml, optCls, q, pLang);
+            const cIdx = getCorrectIdx(q, pLang);
+            keyHtml += `
+              <tr>
+                <td><b>${num}</b></td>
+                <td><b>(${letters[cIdx]})</b></td>
+                <td>${q.opts[pLang][cIdx]}</td>
+                ${includeExp ? `<td style="font-size:11px;">${q.exp?.[pLang] || ''}</td>` : ''}
+              </tr>
+            `;
+          }
+        });
+
+        paperHtml += `
+          </div>
+          <div class="paper-footer-preview">
+            <span>${escHtml(teacherFooter)}</span>
+            <span>Font: ${fontPt}pt • Page Numbers Auto-Added on Print</span>
+          </div>
+        `;
+
+        keyHtml += `
+            </tbody>
+          </table>
+          <div class="paper-footer-preview">
+            <span>${escHtml(teacherFooter)}</span>
+            <span>Answer Key • Page Numbers Auto-Added on Print</span>
+          </div>
+        `;
+
+        paperEl.classList.remove('print-sheet-en', 'print-sheet-ta', 'print-sheet-bi', 'density-ultra');
+        keyEl.classList.remove('print-sheet-en', 'print-sheet-ta', 'print-sheet-bi', 'density-ultra');
+        const fontCls = isBi ? 'print-sheet-bi' : (pLang === 'ta' ? 'print-sheet-ta' : 'print-sheet-en');
+        paperEl.classList.add(fontCls);
+        keyEl.classList.add(fontCls);
+        paperEl.innerHTML = paperHtml;
+        keyEl.innerHTML = keyHtml;
+        typeset(paperEl);
+        typeset(keyEl);
+      }
+
+      function triggerPrint(mode) {
+        document.body.classList.remove('print-paper-only', 'print-key-only', 'print-both');
+        document.body.classList.add(mode);
+        const paperEl = document.getElementById('print-paper-section');
+        const keyEl = document.getElementById('print-key-section');
+        const prevPaperDisp = paperEl.style.display;
+        const prevKeyDisp = keyEl.style.display;
+
+        if (mode === 'print-paper-only') { paperEl.style.display = 'block'; keyEl.style.display = 'none'; }
+        else if (mode === 'print-key-only') { paperEl.style.display = 'none'; keyEl.style.display = 'block'; }
+        else { paperEl.style.display = 'block'; keyEl.style.display = 'block'; }
+
+        setTimeout(() => {
+          window.print();
+          document.body.classList.remove('print-paper-only', 'print-key-only', 'print-both');
+          paperEl.style.display = prevPaperDisp;
+          keyEl.style.display = prevKeyDisp;
+        }, 180);
+      }
+
+      // ==================== PWA REGISTRATION & INSTALL ====================
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferredPrompt = e;
+        document.getElementById('pwa-banner').classList.add('show');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        state.deferredPrompt = null;
+        document.getElementById('pwa-banner').classList.remove('show');
+        showToast(state.lang === 'ta' ? 'செயலி வெற்றிகரமாக நிறுவப்பட்டது!' : 'App installed successfully!');
+      });
+
+      function handlePwaInstallClick() {
+        if (state.deferredPrompt) {
+          state.deferredPrompt.prompt();
+          state.deferredPrompt.userChoice.then(() => { state.deferredPrompt = null; });
+        } else {
+          const msg = state.lang === 'ta'
+            ? '<b>Chrome / Edge (PC & Android):</b> முகவரிப் பட்டியில் (Address Bar) உள்ள <b>Install (⊕)</b> ஐகானை அல்லது மெனு → <b>Install App</b> ஐத் தட்டவும்.<br><br><b>iPhone / Safari:</b> Share பொத்தானைத் தட்டி <b>"Add to Home Screen"</b> என்பதைத் தேர்ந்தெடுக்கவும்.<br><br><small>(குறிப்பு: GitHub Pages, Netlify அல்லது Vercel இல் பதிவேற்றியவுடன் HTTPS வழியாக Install ஐகான் தானாகவே தோன்றும்.)</small>'
+            : '<b>Chrome / Edge (Desktop & Android):</b> Click the <b>Install (⊕)</b> icon in the browser address bar, or open browser menu → <b>Install App</b>.<br><br><b>iPhone / Safari:</b> Tap the <b>Share</b> button and select <b>"Add to Home Screen"</b>.<br><br><small>(Note: Once deployed to GitHub Pages, Netlify, or Vercel over HTTPS, browsers automatically enable the address bar install button.)</small>';
+          showModal(state.lang === 'ta' ? 'PWA செயலியை நிறுவுவது எப்படி?' : 'Install as App (PWA)', msg, [{ label: 'OK', cls: 'btn-blue' }]);
+        }
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      function safeGoHome() {
+        if (state.view === 'quiz' && state.quiz) {
+          showModal(
+            state.lang === 'ta' ? 'முகப்புப் பக்கத்திற்குச் செல்லவா?' : 'Return to Home?',
+            state.lang === 'ta' ? 'தற்போது நடைபெறும் வினாடி வினா நிறுத்தப்படும்.' : 'Your current quiz progress will be closed.',
+            [
+              { label: state.lang === 'ta' ? 'ரத்து' : 'Cancel', cls: 'btn-outline' },
+              { label: state.lang === 'ta' ? 'முகப்பு' : 'Go Home', cls: 'btn-primary', onClick: () => { stopQuizTimer(); switchView('home'); } }
+            ]
+          );
+        } else {
+          stopQuizTimer();
+          switchView('home');
+        }
+      }
+
+      document.getElementById('brand-home-btn').addEventListener('click', safeGoHome);
+      document.getElementById('btn-home').addEventListener('click', safeGoHome);
+      document.getElementById('btn-res-home').addEventListener('click', () => switchView('home'));
+      document.getElementById('btn-print-back-home').addEventListener('click', () => switchView('home'));
+
+      document.getElementById('btn-change-class').addEventListener('click', () => {
+        showModal(
+          state.lang === 'ta' ? 'வகுப்பை மாற்று (Change Class)' : 'Change Standard / Class',
+          state.lang === 'ta' ? 'நீங்கள் பயிற்சி செய்ய விரும்பும் வகுப்பைத் தேர்ந்தெடுக்கவும்:' : 'Choose the standard you want to switch to:',
+          ['6', '7', '8', '9', '10', '11', '12'].map((cid) => ({
+            label: DB[cid].meta[state.lang],
+            cls: state.selectedClass === cid ? 'btn-primary' : 'btn-blue',
+            onClick: () => {
+              stopQuizTimer();
+              selectClass(cid);
+              if (state.view === 'print') openPrintStudio();
+              else switchView('home');
+            }
+          }))
+        );
+      });
+
+      document.getElementById('btn-open-print').addEventListener('click', openPrintStudio);
+      document.getElementById('btn-home-print').addEventListener('click', openPrintStudio);
+
+      document.getElementById('lang-en').addEventListener('click', () => {
+        state.lang = 'en';
+        try { localStorage.setItem('tn_maths_lang', 'en'); } catch (e) {}
+        applyLanguage();
+      });
+      document.getElementById('lang-ta').addEventListener('click', () => {
+        state.lang = 'ta';
+        try { localStorage.setItem('tn_maths_lang', 'ta'); } catch (e) {}
+        applyLanguage();
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', (e) => {
+        state.sound = !state.sound;
+        e.currentTarget.innerHTML = state.sound ? '🔊' : '🔇';
+        showToast(state.sound ? 'Sound On' : 'Sound Muted');
+      });
+
+      document.getElementById('btn-theme').addEventListener('click', (e) => {
+        state.dark = !state.dark;
+        document.body.classList.toggle('dark', state.dark);
+        e.currentTarget.innerHTML = state.dark ? '☀️' : '🌙';
+        try { localStorage.setItem('tn_maths_dark', state.dark ? '1' : '0'); } catch (err) {}
+      });
+
+      document.getElementById('btn-pwa-install').addEventListener('click', handlePwaInstallClick);
+      document.getElementById('pwa-banner-install-btn').addEventListener('click', handlePwaInstallClick);
+      document.getElementById('pwa-banner-dismiss-btn').addEventListener('click', () => {
+        document.getElementById('pwa-banner').classList.remove('show');
+      });
+
+      // Mode cards
+      document.querySelectorAll('.mode-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.selectedMode = card.getAttribute('data-mode');
+          document.querySelectorAll('.mode-card').forEach((c) => c.classList.remove('selected'));
+          card.classList.add('selected');
+        });
+      });
+
+      // Start Quiz
+      document.getElementById('btn-start-quiz').addEventListener('click', () => startQuiz());
+
+      // Quiz Controls
+      document.getElementById('btn-prev-q').addEventListener('click', () => {
+        if (state.quiz && state.quiz.idx > 0) goToQuestion(state.quiz.idx - 1);
+      });
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        if (!state.quiz) return;
+        if (state.quiz.idx < state.quiz.questions.length - 1) goToQuestion(state.quiz.idx + 1);
+        else confirmSubmitQuiz();
+      });
+      document.getElementById('btn-clear-resp').addEventListener('click', () => {
+        if (!state.quiz) return;
+        const r = state.quiz.responses[state.quiz.idx];
+        r.selected = null;
+        r.selectedLang = null;
+        renderCurrentQuestion();
+      });
+      document.getElementById('btn-mark-review').addEventListener('click', () => {
+        if (!state.quiz) return;
+        const r = state.quiz.responses[state.quiz.idx];
+        r.marked = !r.marked;
+        if (state.quiz.idx < state.quiz.questions.length - 1) goToQuestion(state.quiz.idx + 1);
+        else renderCurrentQuestion();
+      });
+      document.getElementById('btn-finish-quiz').addEventListener('click', confirmSubmitQuiz);
+      document.getElementById('btn-nta-submit').addEventListener('click', confirmSubmitQuiz);
+
+      document.getElementById('btn-bookmark').addEventListener('click', () => {
+        if (!state.quiz) return;
+        const r = state.quiz.responses[state.quiz.idx];
+        r.bookmarked = !r.bookmarked;
+        renderCurrentQuestion();
+      });
+      document.getElementById('btn-font-inc').addEventListener('click', () => {
+        state.fontScale = Math.min(1.35, +(state.fontScale + 0.1).toFixed(2));
+        document.documentElement.style.setProperty('--q-font-scale', state.fontScale);
+      });
+      document.getElementById('btn-font-dec').addEventListener('click', () => {
+        state.fontScale = Math.max(0.85, +(state.fontScale - 0.1).toFixed(2));
+        document.documentElement.style.setProperty('--q-font-scale', state.fontScale);
+      });
+
+      // Keyboard Shortcuts during quiz
+      document.addEventListener('keydown', (e) => {
+        if (state.view !== 'quiz' || !state.quiz) return;
+        if (document.getElementById('app-modal').classList.contains('show')) return;
+        if (e.key === 'ArrowRight') {
+          if (state.quiz.idx < state.quiz.questions.length - 1) goToQuestion(state.quiz.idx + 1);
+        } else if (e.key === 'ArrowLeft') {
+          if (state.quiz.idx > 0) goToQuestion(state.quiz.idx - 1);
+        } else if (['1', '2', '3', '4'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const btns = document.querySelectorAll('#qz-options .opt-btn');
+          if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+        }
+      });
+
+      // Result Controls
+      document.getElementById('btn-reattempt-wrong').addEventListener('click', reattemptIncorrect);
+      document.getElementById('btn-retake-same').addEventListener('click', () => {
+        if (state.quiz) startQuiz(state.quiz.questions, false);
+      });
+      document.getElementById('btn-print-result').addEventListener('click', () => window.print());
+      document.querySelectorAll('#review-filters .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#review-filters .chip-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderReviewList(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Print Studio Controls
+      document.getElementById('pr-class').addEventListener('change', () => {
+        populatePrintScopes();
+        renderPrintPreview();
+      });
+      document.getElementById('pr-scope').addEventListener('change', () => { syncPrintRange(); renderPrintPreview(); });
+      ['pr-lang', 'pr-layout', 'pr-order', 'pr-limit', 'pr-include-exp'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderPrintPreview);
+      });
+      ['pr-school', 'pr-exam-title', 'pr-teacher'].forEach((id) => { const el = document.getElementById(id); if (el) el.addEventListener('input', renderPrintPreview); });
+      const optStyleEl = document.getElementById('pr-opt-style'); if (optStyleEl) optStyleEl.addEventListener('change', renderPrintPreview);
+      
+      ['pr-from', 'pr-to'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', renderPrintPreview);
+      });
+      const prFs = document.getElementById('pr-font-size');
+      if (prFs) prFs.addEventListener('input', renderPrintPreview);
+      const prDec = document.getElementById('pr-fs-dec');
+      if (prDec && prFs) prDec.addEventListener('click', () => {
+        prFs.value = Math.max(8.5, (parseFloat(prFs.value) || 10.5) - 0.5).toFixed(1);
+        renderPrintPreview();
+      });
+      const prInc = document.getElementById('pr-fs-inc');
+      if (prInc && prFs) prInc.addEventListener('click', () => {
+        prFs.value = Math.min(14, (parseFloat(prFs.value) || 10.5) + 0.5).toFixed(1);
+        renderPrintPreview();
+      });
+
+      document.getElementById('btn-do-print-paper').addEventListener('click', () => triggerPrint('print-paper-only'));
+      document.getElementById('btn-do-print-key').addEventListener('click', () => triggerPrint('print-key-only'));
+      document.getElementById('btn-do-print-both').addEventListener('click', () => triggerPrint('print-both'));
+
+      document.getElementById('tab-preview-paper').addEventListener('click', () => {
+        document.getElementById('tab-preview-paper').classList.add('active');
+        document.getElementById('tab-preview-key').classList.remove('active');
+        document.getElementById('print-paper-section').style.display = 'block';
+        document.getElementById('print-key-section').style.display = 'none';
+      });
+      document.getElementById('tab-preview-key').addEventListener('click', () => {
+        document.getElementById('tab-preview-key').classList.add('active');
+        document.getElementById('tab-preview-paper').classList.remove('active');
+        document.getElementById('print-paper-section').style.display = 'none';
+        document.getElementById('print-key-section').style.display = 'block';
+      });
+
+      // Close modal on backdrop click
+      document.getElementById('app-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'app-modal') closeModal();
+      });
+
+      // Initial Boot
+      if (state.dark) document.getElementById('btn-theme').innerHTML = '☀️';
+      selectClass(state.selectedClass);
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
